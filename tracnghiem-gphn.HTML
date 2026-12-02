@@ -1764,10 +1764,8 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
           state.lessonChapters = { ...parsed.lessonChapters };
         }
         syncLessonChaptersFromQuestions();
-              state.drive.hasUnsyncedChanges = false;
-              safeLsSet(DRIVE_UNSYNCED_KEY, 'false');
-              setUnsavedLocalState(false);
-              saveQuestionsToLocalStorage({
+        state.localUpdatedAt = savedUpdatedAt;
+        state.localStorageAvailable = true;
         if (savedUnsaved) {
           setUnsavedLocalState(true);
         }
@@ -2228,6 +2226,8 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
                 : {};
               syncLessonChaptersFromQuestions();
               state.drive.hasUnsyncedChanges = false;
+              safeLsSet(DRIVE_UNSYNCED_KEY, 'false');
+              setUnsavedLocalState(false);
               saveQuestionsToLocalStorage({
                 updatedAt: remoteUpdatedAt || Date.now(),
                 unsavedToFile: false
