@@ -1764,8 +1764,10 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
           state.lessonChapters = { ...parsed.lessonChapters };
         }
         syncLessonChaptersFromQuestions();
-        state.localUpdatedAt = savedUpdatedAt;
-        state.localStorageAvailable = true;
+              state.drive.hasUnsyncedChanges = false;
+              safeLsSet(DRIVE_UNSYNCED_KEY, 'false');
+              setUnsavedLocalState(false);
+              saveQuestionsToLocalStorage({
         if (savedUnsaved) {
           setUnsavedLocalState(true);
         }
@@ -3953,6 +3955,8 @@ function renderLessonControls() {
         bulkLessonEl.value = fallbackLesson;
       }
     }
+
+    function renderQuizSection() {
       const total = state.quizOrder.length;
       const activeContent = document.getElementById('quiz-active-content');
       const emptyState = document.getElementById('quiz-empty-state');
@@ -5311,9 +5315,10 @@ chapter,
 
       document.getElementById('btn-process-bulk').addEventListener('click', async () => {
         const raw = document.getElementById('input-bulk-text').value;
+        const targetLesson = normalizeLessonName(document.getElementById('input-bulk-lesson').value);
         const bulkChapVal = document.getElementById('input-bulk-chapter').value.trim();
-      if (bulkChapVal && bulkChapVal !== DEFAULT_CHAPTER) {
-        state.lessonChapters[targetLesson] = bulkChapVal;
+        if (bulkChapVal && bulkChapVal !== DEFAULT_CHAPTER) {
+          state.lessonChapters[targetLesson] = bulkChapVal;
         if (!state.customChapters.includes(bulkChapVal)) state.customChapters.push(bulkChapVal);
       }
         const parsed = parseBulkQuestionsText(raw, targetLesson);
