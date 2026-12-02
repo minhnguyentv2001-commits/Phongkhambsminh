@@ -198,7 +198,8 @@
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
 
-  <!-- Danh sách gợi ý tên bài học dùng chung cho các ô nhập -->
+  <!-- Danh sách gợi ý tên chương và tên bài học dùng chung cho các ô nhập -->
+  <datalist id="chapter-suggestions"></datalist>
   <datalist id="lesson-suggestions"></datalist>
 
   <!-- Khung nội dung chính -->
@@ -330,31 +331,58 @@
     <!-- ========================================================= -->
     <main id="panel-quiz" class="space-y-5">
 
-      <!-- Bộ chọn Bài học / Chủ đề để làm trắc nghiệm -->
-      <section class="colorful-card rounded-3xl p-4 sm:p-5 border-2 border-sky-200 bg-gradient-to-r from-white via-purple-50/70 to-sky-50/80">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl">📖</span>
-            <div>
-              <label for="quiz-lesson-select" class="font-bold text-purple-950 text-[19px] block">
-                Chọn bài học để làm trắc nghiệm:
-              </label>
-              <span class="text-[16px] text-purple-800/80">Bạn có thể luyện riêng từng bài hoặc trộn tất cả các bài</span>
+      <!-- Bộ chọn Chương / Chuyên khoa & Bài học để làm trắc nghiệm -->
+      <section class="colorful-card rounded-3xl p-4 sm:p-5 border-2 border-sky-200 bg-gradient-to-r from-white via-purple-50/70 to-sky-50/80 space-y-4">
+        <!-- Tầng 1: Chọn Chương / Chuyên khoa -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🏥</span>
+              <div>
+                <label for="quiz-chapter-select" class="font-bold text-purple-950 text-[19px] block">
+                  Bước 1 — Chọn Chương / Chuyên khoa:
+                </label>
+                <span class="text-[16px] text-purple-800/80">Chọn 1 chuyên khoa (vd: Hệ Tiêu Hóa) để làm tổng hợp cả chương hoặc lọc bài</span>
+              </div>
+            </div>
+            <div class="w-full md:w-80">
+              <select
+                id="quiz-chapter-select"
+                class="w-full px-4 py-2.5 rounded-2xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none bg-white text-purple-950 font-bold text-[18px] shadow-sm cursor-pointer"
+              >
+                <option value="ALL">🌈 Tất cả các chương (0 câu)</option>
+              </select>
             </div>
           </div>
-          <div class="w-full md:w-80">
-            <select
-              id="quiz-lesson-select"
-              class="w-full px-4 py-2.5 rounded-2xl border-2 border-purple-300 focus:border-pink-500 focus:outline-none bg-white text-purple-950 font-bold text-[18px] shadow-sm cursor-pointer"
-            >
-              <option value="ALL">🌈 Tất cả các bài (0 câu)</option>
-            </select>
-          </div>
+          <!-- Dãy nút chọn nhanh Chương / Chuyên khoa -->
+          <div id="quiz-chapter-chips" class="flex flex-wrap gap-2 mt-3"></div>
         </div>
-        <!-- Dãy thẻ chọn nhanh từng bài -->
-        <div id="quiz-lesson-chips" class="flex flex-wrap gap-2 mt-3.5 pt-3 border-t border-purple-200/70"></div>
-      </section>
 
+        <!-- Tầng 2: Chọn Bài học trong chương đang chọn -->
+        <div class="pt-3.5 border-t-2 border-purple-200/70">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">📖</span>
+              <div>
+                <label for="quiz-lesson-select" class="font-bold text-purple-950 text-[19px] block">
+                  Bước 2 — Chọn Bài học để làm trắc nghiệm:
+                </label>
+                <span id="quiz-lesson-scope-hint" class="text-[16px] text-purple-800/80">Bạn có thể làm tổng hợp cả chương hoặc chọn riêng từng bài</span>
+              </div>
+            </div>
+            <div class="w-full md:w-80">
+              <select
+                id="quiz-lesson-select"
+                class="w-full px-4 py-2.5 rounded-2xl border-2 border-purple-300 focus:border-pink-500 focus:outline-none bg-white text-purple-950 font-bold text-[18px] shadow-sm cursor-pointer"
+              >
+                <option value="ALL">🌈 Tất cả các bài (0 câu)</option>
+              </select>
+            </div>
+          </div>
+          <!-- Dãy thẻ chọn nhanh từng bài thuộc chương -->
+          <div id="quiz-lesson-chips" class="flex flex-wrap gap-2 mt-3"></div>
+        </div>
+      </section>
       <!-- Thẻ chế độ đếm giờ làm bài -->
       <section id="quiz-timer-section" class="colorful-card rounded-3xl p-4 sm:p-5 border-2 border-pink-200 bg-gradient-to-r from-pink-50/80 via-white to-amber-50/80">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -680,39 +708,77 @@
         </div>
       </section>
 
-      <!-- Quản lý danh mục Bài học / Chủ đề -->
-      <section class="colorful-card rounded-3xl p-5 sm:p-6 border-2 border-purple-200">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-[22px] font-bold text-purple-950 flex items-center gap-2">
-              <span>🗂️</span>
-              <span>Quản lý các Bài học / Chủ đề</span>
-            </h2>
-            <p class="text-[17px] text-slate-700 mt-0.5">
-              Tạo bài mới (ví dụ: <em>Ho ra máu</em>, <em>Rối loạn phát triển ở trẻ em</em>...), đổi tên bài hoặc lọc nhanh câu hỏi theo từng bài.
-            </p>
+      <!-- Quản lý Chương / Chuyên khoa & Gom nhóm Bài học -->
+      <section class="colorful-card rounded-3xl p-5 sm:p-6 border-2 border-pink-300 bg-gradient-to-br from-white via-pink-50/40 to-purple-50/40 space-y-5">
+        <!-- Phần A: Quản lý Chương / Chuyên khoa -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3.5">
+            <div>
+              <h2 class="text-[22px] font-bold text-purple-950 flex items-center gap-2">
+                <span>🏥</span>
+                <span>Quản lý Chương / Chuyên khoa (Hệ cơ quan)</span>
+              </h2>
+              <p class="text-[17px] text-slate-700 mt-0.5">
+                Tạo chương (vd: <em>Hệ Tiêu Hóa</em>, <em>Thần Kinh</em>, <em>Tâm Thần</em>...) rồi nhấn <strong>🧩 Gom bài</strong> để chọn nhiều bài đưa vào chung 1 chương.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+              <input
+                id="input-new-chapter-name"
+                type="text"
+                placeholder="Nhập tên chương (vd: Hệ Tiêu Hóa)..."
+                class="flex-1 md:w-72 px-4 py-2.5 rounded-2xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none bg-white text-[18px]"
+              />
+              <button
+                id="btn-add-chapter"
+                type="button"
+                class="btn-vibrant px-5 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold text-[18px] shadow-md cursor-pointer shrink-0"
+              >
+                ➕ Tạo chương
+              </button>
+            </div>
           </div>
-          <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
-            <input
-              id="input-new-lesson-name"
-              type="text"
-              placeholder="Nhập tên bài mới (vd: Ho ra máu)..."
-              class="flex-1 md:w-72 px-4 py-2.5 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none bg-white text-[18px]"
-            />
-            <button
-              id="btn-add-lesson"
-              type="button"
-              class="btn-vibrant px-5 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer shrink-0"
-            >
-              ➕ Tạo bài mới
-            </button>
-          </div>
+          <!-- Danh sách thẻ Chương / Chuyên khoa -->
+          <div id="bank-chapters-manager" class="flex flex-wrap gap-2.5"></div>
         </div>
 
-        <!-- Danh sách thẻ bài học -->
-        <div id="bank-lessons-manager" class="flex flex-wrap gap-2.5"></div>
+        <!-- Phần B: Quản lý Bài học / Chủ đề & Chuyển chương nhanh -->
+        <div class="pt-5 border-t-2 border-purple-200/80">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-[21px] font-bold text-purple-950 flex items-center gap-2">
+                <span>🗂️</span>
+                <span>Quản lý các Bài học / Chủ đề</span>
+              </h2>
+              <p class="text-[17px] text-slate-700 mt-0.5">
+                Nhấn vào tên bài để lọc câu hỏi, hoặc chọn lại Chương ngay trên từng thẻ bài học.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 w-full lg:w-auto">
+              <select
+                id="select-new-lesson-chapter"
+                class="px-3.5 py-2.5 rounded-2xl border-2 border-pink-200 focus:border-purple-500 focus:outline-none bg-white text-purple-950 font-bold text-[17px] cursor-pointer"
+                title="Chọn chương cho bài mới"
+              ></select>
+              <input
+                id="input-new-lesson-name"
+                type="text"
+                placeholder="Nhập tên bài mới (vd: Buồn nôn/nôn)..."
+                class="flex-1 sm:w-64 px-4 py-2.5 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none bg-white text-[18px]"
+              />
+              <button
+                id="btn-add-lesson"
+                type="button"
+                class="btn-vibrant px-5 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer shrink-0"
+              >
+                ➕ Tạo bài mới
+              </button>
+            </div>
+          </div>
+          <!-- Danh sách thẻ bài học -->
+          <div id="bank-lessons-manager" class="flex flex-wrap gap-2.5"></div>
+        </div>
       </section>
-
       <!-- Biểu mẫu thêm / sửa câu hỏi trực tiếp -->
       <section id="question-form-section" class="colorful-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-2" style="background: linear-gradient(90deg, #ec4899, #8b5cf6, #0ea5e9);"></div>
@@ -745,19 +811,33 @@
         <form id="single-question-form" class="space-y-5">
           <input type="hidden" id="editing-question-id" value="" />
 
-          <!-- Thuộc bài học nào -->
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50/90 to-purple-50/90 border-2 border-sky-200">
-            <label for="input-question-lesson" class="block font-bold text-purple-950 text-[18px] mb-1.5">
-              📖 Thuộc bài học / chủ đề <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="input-question-lesson"
-              type="text"
-              list="lesson-suggestions"
-              required
-              placeholder="Ví dụ: Ho ra máu"
-              class="w-full p-3 rounded-xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
-            />
+          <!-- Thuộc chương & bài học nào -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-pink-50/80 via-purple-50/80 to-sky-50/90 border-2 border-sky-200">
+            <div>
+              <label for="input-question-chapter" class="block font-bold text-purple-950 text-[18px] mb-1.5">
+                🏥 Chương / Chuyên khoa
+              </label>
+              <input
+                id="input-question-chapter"
+                type="text"
+                list="chapter-suggestions"
+                placeholder="Ví dụ: Hệ Tiêu Hóa (để trống = Chưa phân chương)"
+                class="w-full p-3 rounded-xl border-2 border-pink-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
+              />
+            </div>
+            <div>
+              <label for="input-question-lesson" class="block font-bold text-purple-950 text-[18px] mb-1.5">
+                📖 Thuộc bài học / chủ đề <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="input-question-lesson"
+                type="text"
+                list="lesson-suggestions"
+                required
+                placeholder="Ví dụ: Buồn nôn/nôn"
+                class="w-full p-3 rounded-xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
+              />
+            </div>
           </div>
 
           <!-- Nội dung câu hỏi -->
@@ -948,17 +1028,31 @@
 
         <!-- FORM 2: NHẬP NHANH NHIỀU CÂU -->
         <div id="bulk-import-panel" class="hidden space-y-4">
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50/90 to-purple-50/90 border-2 border-sky-200">
-            <label for="input-bulk-lesson" class="block font-bold text-purple-950 text-[18px] mb-1.5">
-              📖 Bài học áp dụng cho loạt câu hỏi này:
-            </label>
-            <input
-              id="input-bulk-lesson"
-              type="text"
-              list="lesson-suggestions"
-              placeholder="Ví dụ: Ho ra máu"
-              class="w-full p-3 rounded-xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
-            />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-pink-50/80 via-purple-50/80 to-sky-50/90 border-2 border-sky-200">
+            <div>
+              <label for="input-bulk-chapter" class="block font-bold text-purple-950 text-[18px] mb-1.5">
+                🏥 Chương / Chuyên khoa áp dụng:
+              </label>
+              <input
+                id="input-bulk-chapter"
+                type="text"
+                list="chapter-suggestions"
+                placeholder="Ví dụ: Hệ Tiêu Hóa"
+                class="w-full p-3 rounded-xl border-2 border-pink-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
+              />
+            </div>
+            <div>
+              <label for="input-bulk-lesson" class="block font-bold text-purple-950 text-[18px] mb-1.5">
+                📖 Bài học áp dụng cho loạt câu hỏi này:
+              </label>
+              <input
+                id="input-bulk-lesson"
+                type="text"
+                list="lesson-suggestions"
+                placeholder="Ví dụ: Buồn nôn/nôn"
+                class="w-full p-3 rounded-xl border-2 border-sky-200 focus:border-purple-500 focus:outline-none bg-white text-[18px] font-semibold"
+              />
+            </div>
           </div>
 
           <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-[18px] text-sky-950">
@@ -1044,9 +1138,17 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             </div>
           </div>
 
-          <!-- Bộ lọc theo Bài học + Tìm kiếm -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="sm:w-72">
+          <!-- Bộ lọc theo Chương + Bài học + Tìm kiếm -->
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="md:w-64">
+              <select
+                id="bank-chapter-filter"
+                class="w-full px-4 py-2.5 rounded-2xl border-2 border-pink-300 focus:border-purple-500 focus:outline-none bg-white text-purple-950 font-bold text-[18px] cursor-pointer"
+              >
+                <option value="ALL">🏥 Tất cả các chương</option>
+              </select>
+            </div>
+            <div class="md:w-72">
               <select
                 id="bank-lesson-filter"
                 class="w-full px-4 py-2.5 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none bg-white text-purple-950 font-bold text-[18px] cursor-pointer"
@@ -1235,7 +1337,51 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       </div>
     </div>
   </div>
+<!-- ========================================================= -->
+  <!-- MODAL GOM NHANH NHIỀU BÀI HỌC VÀO 1 CHƯƠNG / CHUYÊN KHOA  -->
+  <!-- ========================================================= -->
+  <div id="assign-lessons-modal-overlay" class="hidden fixed inset-0 z-50 bg-purple-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="colorful-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-2 border-pink-300 shadow-2xl animate-fade-up my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <h3 class="text-[22px] font-bold text-purple-950 flex items-center gap-2 flex-wrap">
+            <span>🧩</span>
+            <span>Gom bài học vào chương:</span>
+            <span id="assign-modal-chapter-name" class="px-3 py-0.5 rounded-full bg-pink-100 border border-pink-400 text-pink-900"></span>
+          </h3>
+          <p class="text-[17px] text-slate-700 mt-1">
+            Tích chọn tất cả các bài thuộc chuyên khoa này rồi nhấn <strong>Lưu gom nhóm</strong> (bỏ tích sẽ chuyển bài đó về Chưa phân chương).
+          </p>
+        </div>
+        <button id="assign-modal-close-x" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[18px] cursor-pointer shrink-0">
+          ✖
+        </button>
+      </div>
 
+      <div class="flex flex-col sm:flex-row gap-2 mb-3">
+        <input
+          id="assign-lessons-search"
+          type="text"
+          placeholder="🔍 Tìm nhanh tên bài (vd: bụng, tiêu hóa, nôn)..."
+          class="flex-1 px-4 py-2 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none bg-white text-[18px]"
+        />
+        <button id="assign-modal-select-all-btn" type="button" class="btn-vibrant px-4 py-2 rounded-2xl bg-purple-100 border border-purple-300 text-purple-900 font-bold text-[17px] cursor-pointer shrink-0">
+          ☑️ Chọn hết mục đang hiện
+        </button>
+      </div>
+
+      <div id="assign-lessons-list" class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[50vh]"></div>
+
+      <div class="flex justify-end gap-3 mt-4 pt-3 border-t border-purple-200">
+        <button id="assign-modal-cancel-btn" type="button" class="btn-vibrant px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[18px] cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button id="assign-modal-save-btn" type="button" class="btn-vibrant px-6 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer">
+          💾 Lưu gom nhóm
+        </button>
+      </div>
+    </div>
+  </div>
   <!-- ========================================================= -->
   <!-- MODAL PHÓNG TO HÌNH ẢNH (LIGHTBOX)                        -->
   <!-- ========================================================= -->
@@ -1293,10 +1439,19 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     // 2. DẤU PHIÊN BẢN & MẢNG CÂU HỎI TÍCH HỢP TRONG CODE
     //    (Tự động cập nhật khi xuất file HTML để thiết bị mới/Zalo nhận đúng bản mới nhất)
     // =========================================================================
+    const DEFAULT_CHAPTER = 'Chưa phân chương';
     const DEFAULT_LESSON = 'Bài 1: Kiến thức chung';
 
-    const EMBEDDED_DATA_UPDATED_AT =
-/* __DATA_VERSION_START__ */
+    const EMBEDDED_CHAPTER_DATA =
+/* __CHAPTERS_START__ */
+{
+  "customChapters": [],
+  "lessonChapters": {}
+}
+/* __CHAPTERS_END__ */
+;
+
+    const EMBEDDED_DATA_UPDATED_AT =/* __DATA_VERSION_START__ */
 0
 /* __DATA_VERSION_END__ */
 ;
@@ -1400,6 +1555,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     const VERSION_MARKER_END = '/*' + ' __DATA_VERSION_END__ ' + '*/';
     const DRIVE_MARKER_START = '/*' + ' __DRIVE_CONFIG_START__ ' + '*/';
     const DRIVE_MARKER_END = '/*' + ' __DRIVE_CONFIG_END__ ' + '*/';
+const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
+    const CHAPTER_MARKER_END = '/*' + ' __CHAPTERS_END__ ' + '*/';
     const OPTION_LABELS = ['A', 'B', 'C', 'D'];
     const LOCAL_STORAGE_KEY = 'trac_nghiem_sac_mau_bank_v3';
     const LEGACY_STORAGE_KEY = 'trac_nghiem_sac_mau_bank_v2';
@@ -1416,6 +1573,11 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       return 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
     }
 
+    function normalizeChapterName(name) {
+      const cleaned = String(name || '').trim();
+      return cleaned || DEFAULT_CHAPTER;
+    }
+
     function normalizeLessonName(name) {
       const cleaned = String(name || '').trim();
       return cleaned || DEFAULT_LESSON;
@@ -1428,6 +1590,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         .filter((q) => q && typeof q.question === 'string' && Array.isArray(q.options) && q.options.length === 4)
         .map((q, idx) => ({
           id: q.id ? String(q.id) : generateId(),
+          chapter: String(q.chapter || '').trim(),
           lesson: normalizeLessonName(q.lesson),
           question: String(q.question),
           options: q.options.map((opt) => String(opt || '')),
@@ -1445,8 +1608,17 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       activeTab: 'quiz', // 'quiz' | 'bank'
       questions: cloneQuestions(DEFAULT_QUESTIONS),
       customLessons: [], // Lưu tạm các bài vừa tạo dù chưa có câu hỏi
+      customChapters: Array.isArray(EMBEDDED_CHAPTER_DATA && EMBEDDED_CHAPTER_DATA.customChapters)
+        ? EMBEDDED_CHAPTER_DATA.customChapters.map((x) => String(x || '').trim()).filter(Boolean)
+        : [],
+      lessonChapters: (EMBEDDED_CHAPTER_DATA && EMBEDDED_CHAPTER_DATA.lessonChapters && typeof EMBEDDED_CHAPTER_DATA.lessonChapters === 'object')
+        ? { ...EMBEDDED_CHAPTER_DATA.lessonChapters }
+        : {},
+      selectedQuizChapter: 'ALL',
       selectedQuizLesson: 'ALL',
+      selectedBankChapter: 'ALL',
       selectedBankLesson: 'ALL',
+      assignModalTargetChapter: '',
       quizOrder: [], // Mảng chứa các ID câu hỏi theo thứ tự làm bài hiện tại
       currentIndex: 0,
       userAnswers: {}, // { [questionId]: selectedOptionIndex }
@@ -1505,6 +1677,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           JSON.stringify({
             questions: state.questions,
             customLessons: state.customLessons,
+            customChapters: state.customChapters,
+            lessonChapters: state.lessonChapters,
             updatedAt: updatedAt,
             baseVersion: baseVersion,
             unsavedToFile: unsavedToFile
@@ -1583,6 +1757,13 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         if (Array.isArray(parsed.customLessons)) {
           state.customLessons = parsed.customLessons.map((x) => String(x || '').trim()).filter(Boolean);
         }
+        if (Array.isArray(parsed.customChapters)) {
+          state.customChapters = parsed.customChapters.map((x) => String(x || '').trim()).filter(Boolean);
+        }
+        if (parsed.lessonChapters && typeof parsed.lessonChapters === 'object') {
+          state.lessonChapters = { ...parsed.lessonChapters };
+        }
+        syncLessonChaptersFromQuestions();
         state.localUpdatedAt = savedUpdatedAt;
         state.localStorageAvailable = true;
         if (savedUnsaved) {
@@ -2037,9 +2218,14 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
               state.customLessons = Array.isArray(data.customLessons)
                 ? data.customLessons.map((x) => String(x || '').trim()).filter(Boolean)
                 : [];
+              state.customChapters = Array.isArray(data.customChapters)
+                ? data.customChapters.map((x) => String(x || '').trim()).filter(Boolean)
+                : [];
+              state.lessonChapters = (data.lessonChapters && typeof data.lessonChapters === 'object')
+                ? { ...data.lessonChapters }
+                : {};
+              syncLessonChaptersFromQuestions();
               state.drive.hasUnsyncedChanges = false;
-              safeLsSet(DRIVE_UNSYNCED_KEY, 'false');
-              setUnsavedLocalState(false);
               saveQuestionsToLocalStorage({
                 updatedAt: remoteUpdatedAt || Date.now(),
                 unsavedToFile: false
@@ -2096,6 +2282,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           app: 'trac-nghiem-sac-mau',
           questions: state.questions,
           customLessons: state.customLessons,
+          customChapters: state.customChapters,
+          lessonChapters: state.lessonChapters,
           updatedAt: stamp
         };
 
@@ -2284,6 +2472,40 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       return state.questions.find((q) => q.id === id) || null;
     }
 
+    // Đồng bộ map bài -> chương từ trường q.chapter (nếu có)
+    function syncLessonChaptersFromQuestions() {
+      if (!state.lessonChapters || typeof state.lessonChapters !== 'object') {
+        state.lessonChapters = {};
+      }
+      state.questions.forEach((q) => {
+        const lesson = normalizeLessonName(q.lesson);
+        const qChapter = String(q.chapter || '').trim();
+        if (qChapter && qChapter !== DEFAULT_CHAPTER && !state.lessonChapters[lesson]) {
+          state.lessonChapters[lesson] = qChapter;
+        }
+      });
+    }
+
+    // Lấy tên chương của một bài học
+    function getLessonChapter(lessonName) {
+      const key = normalizeLessonName(lessonName);
+      if (state.lessonChapters && state.lessonChapters[key]) {
+        return normalizeChapterName(state.lessonChapters[key]);
+      }
+      const sample = state.questions.find(
+        (q) => normalizeLessonName(q.lesson) === key && q.chapter && String(q.chapter).trim()
+      );
+      if (sample) return normalizeChapterName(sample.chapter);
+      return DEFAULT_CHAPTER;
+    }
+
+    // Gắn đồng bộ trường chapter lên mọi câu hỏi theo map hiện tại
+    function applyLessonChaptersToQuestions() {
+      state.questions.forEach((q) => {
+        q.chapter = getLessonChapter(q.lesson);
+      });
+    }
+
     // Lấy danh sách tên bài học duy nhất theo thứ tự xuất hiện
     function getLessonList() {
       const seen = new Set();
@@ -2308,14 +2530,202 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       return lessons;
     }
 
+    // Lấy danh sách Chương / Chuyên khoa duy nhất
+    function getChapterList() {
+      const seen = new Set();
+      const chapters = [];
+      let hasDefault = false;
+
+      const addChapter = (raw) => {
+        const c = normalizeChapterName(raw);
+        if (c === DEFAULT_CHAPTER) {
+          hasDefault = true;
+          return;
+        }
+        if (!seen.has(c)) {
+          seen.add(c);
+          chapters.push(c);
+        }
+      };
+
+      (state.customChapters || []).forEach(addChapter);
+      Object.values(state.lessonChapters || {}).forEach(addChapter);
+      getLessonList().forEach((lesson) => addChapter(getLessonChapter(lesson)));
+
+      if (hasDefault || chapters.length === 0) {
+        chapters.push(DEFAULT_CHAPTER);
+      }
+      return chapters;
+    }
+
+    function getLessonsInChapter(chapterName) {
+      const allLessons = getLessonList();
+      if (!chapterName || chapterName === 'ALL') return allLessons;
+      return allLessons.filter((lesson) => getLessonChapter(lesson) === chapterName);
+    }
+
+    function countQuestionsInChapter(chapterName) {
+      if (!chapterName || chapterName === 'ALL') return state.questions.length;
+      return state.questions.filter((q) => getLessonChapter(q.lesson) === chapterName).length;
+    }
+
     function countQuestionsInLesson(lessonName) {
       if (lessonName === 'ALL') return state.questions.length;
       return state.questions.filter((q) => normalizeLessonName(q.lesson) === lessonName).length;
     }
 
+    // Lấy tập câu hỏi để làm trắc nghiệm theo đúng Chương & Bài đang chọn
     function getQuizPoolQuestions() {
-      if (state.selectedQuizLesson === 'ALL') return state.questions;
-      return state.questions.filter((q) => normalizeLessonName(q.lesson) === state.selectedQuizLesson);
+      return state.questions.filter((q) => {
+        const lesson = normalizeLessonName(q.lesson);
+        if (state.selectedQuizChapter !== 'ALL' && getLessonChapter(lesson) !== state.selectedQuizChapter) {
+          return false;
+        }
+        if (state.selectedQuizLesson !== 'ALL' && lesson !== state.selectedQuizLesson) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    // Lưu cấu trúc chương sau khi tạo/đổi tên/gom bài
+    async function persistChapterStructureChanges() {
+      applyLessonChaptersToQuestions();
+      syncQuizOrderWithQuestions();
+      renderAll();
+      await handleOfflinePersistenceAfterChange();
+    }
+
+    async function assignLessonToChapter(lessonName, chapterName) {
+      const key = normalizeLessonName(lessonName);
+      const targetChapter = normalizeChapterName(chapterName);
+      if (targetChapter === DEFAULT_CHAPTER) {
+        delete state.lessonChapters[key];
+      } else {
+        state.lessonChapters[key] = targetChapter;
+        if (!state.customChapters.includes(targetChapter)) {
+          state.customChapters.push(targetChapter);
+        }
+      }
+      await persistChapterStructureChanges();
+      showToast('Đã chuyển bài "' + key + '" sang chương "' + targetChapter + '"!', 'success');
+    }
+
+    async function renameChapterEverywhere(oldName, newName) {
+      const cleanedNew = normalizeChapterName(newName);
+      if (cleanedNew === oldName) return;
+
+      state.customChapters = state.customChapters.map((c) => (c === oldName ? cleanedNew : c));
+      if (cleanedNew !== DEFAULT_CHAPTER && !state.customChapters.includes(cleanedNew)) {
+        state.customChapters.push(cleanedNew);
+      }
+
+      Object.keys(state.lessonChapters).forEach((lesson) => {
+        if (state.lessonChapters[lesson] === oldName) {
+          if (cleanedNew === DEFAULT_CHAPTER) delete state.lessonChapters[lesson];
+          else state.lessonChapters[lesson] = cleanedNew;
+        }
+      });
+
+      if (state.selectedQuizChapter === oldName) state.selectedQuizChapter = cleanedNew;
+      if (state.selectedBankChapter === oldName) state.selectedBankChapter = cleanedNew;
+
+      await persistChapterStructureChanges();
+      showToast('Đã đổi tên chương thành "' + cleanedNew + '"!', 'success');
+    }
+
+    async function deleteChapterKeepLessons(chapterName) {
+      if (chapterName === DEFAULT_CHAPTER) return;
+      state.customChapters = state.customChapters.filter((c) => c !== chapterName);
+      Object.keys(state.lessonChapters).forEach((lesson) => {
+        if (state.lessonChapters[lesson] === chapterName) {
+          delete state.lessonChapters[lesson];
+        }
+      });
+      if (state.selectedQuizChapter === chapterName) state.selectedQuizChapter = 'ALL';
+      if (state.selectedBankChapter === chapterName) state.selectedBankChapter = 'ALL';
+      await persistChapterStructureChanges();
+      showToast('Đã gỡ chương "' + chapterName + '" (các bài học bên trong đã chuyển về Chưa phân chương).', 'info');
+    }
+
+    // Modal Gom nhanh nhiều bài học vào 1 chương
+    function renderAssignLessonsList(keyword) {
+      const container = document.getElementById('assign-lessons-list');
+      if (!container) return;
+      const targetChapter = state.assignModalTargetChapter;
+      const kw = String(keyword || '').trim().toLowerCase();
+      const lessons = getLessonList().filter((name) => !kw || name.toLowerCase().includes(kw));
+
+      if (lessons.length === 0) {
+        container.innerHTML = '<div class="p-4 text-center text-slate-600 text-[18px]">Không tìm thấy bài học nào phù hợp.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      lessons.forEach((lessonName) => {
+        const currentChap = getLessonChapter(lessonName);
+        const count = countQuestionsInLesson(lessonName);
+        const isChecked = currentChap === targetChapter;
+
+        const label = document.createElement('label');
+        label.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl border-2 cursor-pointer transition-colors ' +
+          (isChecked ? 'bg-pink-50 border-pink-400' : 'bg-white border-purple-100 hover:border-purple-300');
+
+        const chapBadge = currentChap === targetChapter
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[15px] font-bold">Đang thuộc chương này</span>'
+          : (currentChap !== DEFAULT_CHAPTER
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[15px] font-bold">Hiện ở: ' + escapeHtml(currentChap) + '</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[15px] font-bold">Chưa phân chương</span>');
+
+        label.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<input type="checkbox" class="assign-lesson-checkbox w-5 h-5 accent-pink-600 shrink-0 cursor-pointer" data-lesson-name="' + escapeHtml(lessonName) + '" ' + (isChecked ? 'checked' : '') + ' />' +
+            '<span class="font-bold text-purple-950 text-[18px] break-words">📖 ' + escapeHtml(lessonName) + ' <span class="text-purple-700">(' + count + ' câu)</span></span>' +
+          '</div>' +
+          '<div class="shrink-0">' + chapBadge + '</div>';
+
+        container.appendChild(label);
+      });
+    }
+
+    function openAssignLessonsModal(chapterName) {
+      state.assignModalTargetChapter = chapterName;
+      document.getElementById('assign-modal-chapter-name').textContent = chapterName;
+      const searchEl = document.getElementById('assign-lessons-search');
+      if (searchEl) searchEl.value = '';
+      renderAssignLessonsList('');
+      document.getElementById('assign-lessons-modal-overlay').classList.remove('hidden');
+    }
+
+    function closeAssignLessonsModal() {
+      document.getElementById('assign-lessons-modal-overlay').classList.add('hidden');
+      state.assignModalTargetChapter = '';
+    }
+
+    async function saveAssignLessonsModal() {
+      const targetChapter = state.assignModalTargetChapter;
+      if (!targetChapter) return;
+      const checkboxes = document.querySelectorAll('.assign-lesson-checkbox');
+      let assignedCount = 0;
+
+      checkboxes.forEach((cb) => {
+        const lessonName = cb.dataset.lessonName;
+        if (!lessonName) return;
+        if (cb.checked) {
+          state.lessonChapters[lessonName] = targetChapter;
+          assignedCount++;
+        } else if (state.lessonChapters[lessonName] === targetChapter) {
+          delete state.lessonChapters[lessonName];
+        }
+      });
+
+      if (!state.customChapters.includes(targetChapter) && targetChapter !== DEFAULT_CHAPTER) {
+        state.customChapters.push(targetChapter);
+      }
+
+      closeAssignLessonsModal();
+      await persistChapterStructureChanges();
+      showToast('Đã gom xong ' + assignedCount + ' bài vào chương "' + targetChapter + '"!', 'success');
     }
 
     // =========================================================================
@@ -2963,9 +3373,15 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       const cleanedNew = normalizeLessonName(newName);
       if (cleanedNew === oldName) return;
 
+      const inheritedChapter = getLessonChapter(oldName);
+      delete state.lessonChapters[oldName];
+      if (inheritedChapter && inheritedChapter !== DEFAULT_CHAPTER) {
+        state.lessonChapters[cleanedNew] = inheritedChapter;
+      }
+
       const updatedItems = state.questions
         .filter((q) => normalizeLessonName(q.lesson) === oldName)
-        .map((q) => ({ ...q, lesson: cleanedNew }));
+        .map((q) => ({ ...q, lesson: cleanedNew, chapter: inheritedChapter }));
 
       state.customLessons = state.customLessons.map((item) => (item === oldName ? cleanedNew : item));
       if (!state.customLessons.includes(cleanedNew) && updatedItems.length === 0) {
@@ -3001,7 +3417,15 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           }
           state.questions = cloneQuestions(DEFAULT_QUESTIONS);
           state.customLessons = [];
+          state.customChapters = Array.isArray(EMBEDDED_CHAPTER_DATA && EMBEDDED_CHAPTER_DATA.customChapters)
+            ? [...EMBEDDED_CHAPTER_DATA.customChapters]
+            : [];
+          state.lessonChapters = (EMBEDDED_CHAPTER_DATA && EMBEDDED_CHAPTER_DATA.lessonChapters)
+            ? { ...EMBEDDED_CHAPTER_DATA.lessonChapters }
+            : {};
+          state.selectedQuizChapter = 'ALL';
           state.selectedQuizLesson = 'ALL';
+          state.selectedBankChapter = 'ALL';
           state.selectedBankLesson = 'ALL';
           state.userAnswers = {};
           state.reviewWrongMode = false;
@@ -3034,11 +3458,20 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function syncQuizOrderWithQuestions() {
-      const lessons = getLessonList();
-      if (state.selectedQuizLesson !== 'ALL' && !lessons.includes(state.selectedQuizLesson)) {
+      const chapters = getChapterList();
+      if (state.selectedQuizChapter !== 'ALL' && !chapters.includes(state.selectedQuizChapter)) {
+        state.selectedQuizChapter = 'ALL';
+      }
+      if (state.selectedBankChapter !== 'ALL' && !chapters.includes(state.selectedBankChapter)) {
+        state.selectedBankChapter = 'ALL';
+      }
+
+      const quizLessons = getLessonsInChapter(state.selectedQuizChapter);
+      if (state.selectedQuizLesson !== 'ALL' && !quizLessons.includes(state.selectedQuizLesson)) {
         state.selectedQuizLesson = 'ALL';
       }
-      if (state.selectedBankLesson !== 'ALL' && !lessons.includes(state.selectedBankLesson)) {
+      const bankLessons = getLessonsInChapter(state.selectedBankChapter);
+      if (state.selectedBankLesson !== 'ALL' && !bankLessons.includes(state.selectedBankLesson)) {
         state.selectedBankLesson = 'ALL';
       }
 
@@ -3068,15 +3501,25 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       }
     }
 
-    function selectQuizLesson(lessonName) {
-      state.selectedQuizLesson = lessonName;
+    function selectQuizChapter(chapterName) {
+      state.selectedQuizChapter = chapterName || 'ALL';
+      state.selectedQuizLesson = 'ALL';
       state.reviewWrongMode = false;
       const pool = getQuizPoolQuestions();
       state.quizOrder = pool.map((q) => q.id);
       state.currentIndex = 0;
       if (typeof quizTimer !== 'undefined') quizTimer.reset();
-      renderLessonControls();
-      renderQuizSection();
+      renderAll();
+    }
+
+    function selectQuizLesson(lessonName) {
+      state.selectedQuizLesson = lessonName || 'ALL';
+      state.reviewWrongMode = false;
+      const pool = getQuizPoolQuestions();
+      state.quizOrder = pool.map((q) => q.id);
+      state.currentIndex = 0;
+      if (typeof quizTimer !== 'undefined') quizTimer.reset();
+      renderAll();
     }
 
     function goToQuestion(index) {
@@ -3193,22 +3636,75 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }    // =========================================================================
     // 7. HIỂN THỊ BỘ CHỌN BÀI HỌC & GIAO DIỆN LÀM BÀI TRẮC NGHIỆM
     // =========================================================================
-    function renderLessonControls() {
-      const lessons = getLessonList();
+function renderLessonControls() {
+      const chapters = getChapterList();
+      const allLessons = getLessonList();
+      const quizLessons = getLessonsInChapter(state.selectedQuizChapter);
+      const bankLessons = getLessonsInChapter(state.selectedBankChapter);
 
-      // Cập nhật datalist gợi ý cho ô nhập bài học
+      // Cập nhật gợi ý tên chương & tên bài
+      const chapterDatalist = document.getElementById('chapter-suggestions');
+      if (chapterDatalist) {
+        chapterDatalist.innerHTML = chapters
+          .filter((c) => c !== DEFAULT_CHAPTER)
+          .map((name) => '<option value="' + escapeHtml(name) + '"></option>')
+          .join('');
+      }
       const datalist = document.getElementById('lesson-suggestions');
       if (datalist) {
-        datalist.innerHTML = lessons
+        datalist.innerHTML = allLessons
           .map((name) => '<option value="' + escapeHtml(name) + '"></option>')
           .join('');
       }
 
-      // Cập nhật dropdown chọn bài ở Tab Làm bài
+      // --- TAB 1: CHỌN CHƯƠNG / CHUYÊN KHOA ---
+      const quizChapSelect = document.getElementById('quiz-chapter-select');
+      if (quizChapSelect) {
+        let html = '<option value="ALL">🌈 Tất cả các chương (' + state.questions.length + ' câu)</option>';
+        chapters.forEach((chap) => {
+          const count = countQuestionsInChapter(chap);
+          html += '<option value="' + escapeHtml(chap) + '">🏥 ' + escapeHtml(chap) + ' (' + count + ' câu)</option>';
+        });
+        quizChapSelect.innerHTML = html;
+        quizChapSelect.value = state.selectedQuizChapter;
+      }
+
+      const chapChipsWrap = document.getElementById('quiz-chapter-chips');
+      if (chapChipsWrap) {
+        chapChipsWrap.innerHTML = '';
+        const chapItems = [{ key: 'ALL', label: '🌈 Tất cả các chương', count: state.questions.length }].concat(
+          chapters.map((c) => ({ key: c, label: '🏥 ' + c, count: countQuestionsInChapter(c) }))
+        );
+        chapItems.forEach((item) => {
+          const isActive = state.selectedQuizChapter === item.key;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = isActive
+            ? 'btn-vibrant px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-[17px] shadow-md cursor-pointer'
+            : 'btn-vibrant px-4 py-1.5 rounded-full bg-white border-2 border-pink-200 text-purple-950 hover:border-pink-500 font-bold text-[17px] cursor-pointer';
+          chip.textContent = item.label + ' (' + item.count + ')';
+          chip.addEventListener('click', () => selectQuizChapter(item.key));
+          chapChipsWrap.appendChild(chip);
+        });
+      }
+
+      // --- TAB 1: CHỌN BÀI HỌC TRONG CHƯƠNG ĐANG CHỌN ---
+      const scopeHint = document.getElementById('quiz-lesson-scope-hint');
+      const chapterTotalCount = countQuestionsInChapter(state.selectedQuizChapter);
+      const allInChapterLabel = state.selectedQuizChapter === 'ALL'
+        ? '🌈 Tất cả các bài'
+        : '📚 Cả chương "' + state.selectedQuizChapter + '"';
+
+      if (scopeHint) {
+        scopeHint.textContent = state.selectedQuizChapter === 'ALL'
+          ? 'Đang hiển thị tất cả các bài học. Chọn 1 chương ở Bước 1 để lọc gọn theo chuyên khoa.'
+          : 'Đang mở chương "' + state.selectedQuizChapter + '": bạn có thể làm tổng hợp cả chương hoặc bấm riêng từng bài.';
+      }
+
       const quizSelect = document.getElementById('quiz-lesson-select');
       if (quizSelect) {
-        let html = '<option value="ALL">🌈 Tất cả các bài (' + state.questions.length + ' câu)</option>';
-        lessons.forEach((name) => {
+        let html = '<option value="ALL">' + escapeHtml(allInChapterLabel) + ' (' + chapterTotalCount + ' câu)</option>';
+        quizLessons.forEach((name) => {
           const count = countQuestionsInLesson(name);
           html += '<option value="' + escapeHtml(name) + '">📖 ' + escapeHtml(name) + ' (' + count + ' câu)</option>';
         });
@@ -3216,12 +3712,11 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         quizSelect.value = state.selectedQuizLesson;
       }
 
-      // Cập nhật dãy nút chọn nhanh bài học ở Tab Làm bài
       const chipsWrap = document.getElementById('quiz-lesson-chips');
       if (chipsWrap) {
         chipsWrap.innerHTML = '';
-        const allItems = [{ key: 'ALL', label: '🌈 Tất cả', count: state.questions.length }].concat(
-          lessons.map((name) => ({ key: name, label: '📖 ' + name, count: countQuestionsInLesson(name) }))
+        const allItems = [{ key: 'ALL', label: allInChapterLabel, count: chapterTotalCount }].concat(
+          quizLessons.map((name) => ({ key: name, label: '📖 ' + name, count: countQuestionsInLesson(name) }))
         );
 
         allItems.forEach((item) => {
@@ -3237,29 +3732,146 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         });
       }
 
-      // Cập nhật dropdown lọc bài ở Tab Ngân hàng câu hỏi
+      // --- TAB 2: DROPDOWN CHỌN CHƯƠNG KHI TẠO BÀI MỚI & LỌC DANH SÁCH ---
+      const newLessonChapSelect = document.getElementById('select-new-lesson-chapter');
+      if (newLessonChapSelect) {
+        const prevVal = newLessonChapSelect.value;
+        let html = '';
+        chapters.forEach((chap) => {
+          html += '<option value="' + escapeHtml(chap) + '">🏥 ' + escapeHtml(chap) + '</option>';
+        });
+        newLessonChapSelect.innerHTML = html;
+        if (state.selectedBankChapter !== 'ALL' && chapters.includes(state.selectedBankChapter)) {
+          newLessonChapSelect.value = state.selectedBankChapter;
+        } else if (chapters.includes(prevVal)) {
+          newLessonChapSelect.value = prevVal;
+        }
+      }
+
+      const bankChapFilter = document.getElementById('bank-chapter-filter');
+      if (bankChapFilter) {
+        let html = '<option value="ALL">🏥 Tất cả các chương (' + state.questions.length + ' câu)</option>';
+        chapters.forEach((chap) => {
+          html += '<option value="' + escapeHtml(chap) + '">🏥 ' + escapeHtml(chap) + ' (' + countQuestionsInChapter(chap) + ' câu)</option>';
+        });
+        bankChapFilter.innerHTML = html;
+        bankChapFilter.value = state.selectedBankChapter;
+      }
+
       const bankSelect = document.getElementById('bank-lesson-filter');
       if (bankSelect) {
-        let html = '<option value="ALL">🌈 Tất cả các bài (' + state.questions.length + ' câu)</option>';
-        lessons.forEach((name) => {
-          const count = countQuestionsInLesson(name);
-          html += '<option value="' + escapeHtml(name) + '">📖 ' + escapeHtml(name) + ' (' + count + ' câu)</option>';
+        const scopeTotal = countQuestionsInChapter(state.selectedBankChapter);
+        let html = '<option value="ALL">🌈 ' + (state.selectedBankChapter === 'ALL' ? 'Tất cả các bài' : 'Tất cả bài trong chương') + ' (' + scopeTotal + ' câu)</option>';
+        bankLessons.forEach((name) => {
+          html += '<option value="' + escapeHtml(name) + '">📖 ' + escapeHtml(name) + ' (' + countQuestionsInLesson(name) + ' câu)</option>';
         });
         bankSelect.innerHTML = html;
         bankSelect.value = state.selectedBankLesson;
       }
 
-      // Cập nhật nút quản lý các bài học ở Tab Ngân hàng
+      // --- TAB 2: THẺ QUẢN LÝ CHƯƠNG / CHUYÊN KHOA ---
+      const chapManagerWrap = document.getElementById('bank-chapters-manager');
+      if (chapManagerWrap) {
+        chapManagerWrap.innerHTML = '';
+        chapters.forEach((chap) => {
+          const count = countQuestionsInChapter(chap);
+          const lessonCount = getLessonsInChapter(chap).length;
+          const isSelected = state.selectedBankChapter === chap;
+
+          const box = document.createElement('div');
+          box.className = isSelected
+            ? 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-pink-100 border-2 border-pink-500 text-purple-950 font-bold text-[17px] shadow-sm'
+            : 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-pink-200 text-purple-950 font-bold text-[17px]';
+
+          const filterBtn = document.createElement('button');
+          filterBtn.type = 'button';
+          filterBtn.className = 'cursor-pointer hover:text-pink-600 text-left';
+          filterBtn.textContent = '🏥 ' + chap + ' (' + lessonCount + ' bài • ' + count + ' câu)';
+          filterBtn.title = 'Nhấn để lọc xem các bài & câu hỏi thuộc chương này';
+          filterBtn.addEventListener('click', () => {
+            state.selectedBankChapter = isSelected ? 'ALL' : chap;
+            state.selectedBankLesson = 'ALL';
+            const singleChapEl = document.getElementById('input-question-chapter');
+            const bulkChapEl = document.getElementById('input-bulk-chapter');
+            const fillVal = state.selectedBankChapter === 'ALL' || state.selectedBankChapter === DEFAULT_CHAPTER ? '' : state.selectedBankChapter;
+            if (singleChapEl && !document.getElementById('editing-question-id').value) singleChapEl.value = fillVal;
+            if (bulkChapEl) bulkChapEl.value = fillVal;
+            renderLessonControls();
+            renderBankList();
+          });
+          box.appendChild(filterBtn);
+
+          if (chap !== DEFAULT_CHAPTER) {
+            const assignBtn = document.createElement('button');
+            assignBtn.type = 'button';
+            assignBtn.className = 'px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 text-white text-[15px] cursor-pointer shadow-sm';
+            assignBtn.textContent = '🧩 Gom bài';
+            assignBtn.title = 'Tích chọn nhiều bài học để gom vào chương này';
+            assignBtn.addEventListener('click', () => openAssignLessonsModal(chap));
+
+            const renameBtn = document.createElement('button');
+            renameBtn.type = 'button';
+            renameBtn.className = 'px-2 py-0.5 rounded-lg bg-amber-100 border border-amber-400 text-amber-900 text-[15px] cursor-pointer hover:bg-amber-200';
+            renameBtn.textContent = '✏️';
+            renameBtn.title = 'Đổi tên chương này';
+            renameBtn.addEventListener('click', () => {
+              showConfirmModal({
+                title: 'Đổi tên Chương / Chuyên khoa',
+                message: 'Nhập tên mới cho chương "' + chap + '":',
+                confirmText: 'Lưu tên mới',
+                icon: '✏️',
+                confirmColor: 'primary',
+                withInput: true,
+                initialValue: chap,
+                inputPlaceholder: 'Nhập tên chương mới...',
+                onConfirm: async (newVal) => {
+                  const trimmed = String(newVal || '').trim();
+                  if (!trimmed) {
+                    showToast('Tên chương không được để trống!', 'warning');
+                    return;
+                  }
+                  await renameChapterEverywhere(chap, trimmed);
+                }
+              });
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2 py-0.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 text-[15px] cursor-pointer hover:bg-rose-200';
+            delBtn.textContent = '🗑';
+            delBtn.title = 'Xóa tên chương (không xóa câu hỏi)';
+            delBtn.addEventListener('click', () => {
+              showConfirmModal({
+                title: 'Xóa chương "' + chap + '"?',
+                message: 'Các bài học và câu hỏi bên trong vẫn được giữ nguyên 100%, chỉ chuyển về mục "Chưa phân chương".',
+                confirmText: 'Xóa tên chương',
+                icon: '🗑',
+                confirmColor: 'danger',
+                onConfirm: async () => await deleteChapterKeepLessons(chap)
+              });
+            });
+
+            box.appendChild(assignBtn);
+            box.appendChild(renameBtn);
+            box.appendChild(delBtn);
+          }
+
+          chapManagerWrap.appendChild(box);
+        });
+      }
+
+      // --- TAB 2: THẺ QUẢN LÝ BÀI HỌC (KÈM DROPDOWN ĐỔI CHƯƠNG NHANH) ---
       const managerWrap = document.getElementById('bank-lessons-manager');
       if (managerWrap) {
         managerWrap.innerHTML = '';
-        lessons.forEach((name) => {
+        bankLessons.forEach((name) => {
           const count = countQuestionsInLesson(name);
+          const currentChap = getLessonChapter(name);
           const isSelected = state.selectedBankLesson === name;
           const itemBox = document.createElement('div');
           itemBox.className = isSelected
-            ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-purple-100 border-2 border-purple-500 text-purple-950 font-bold text-[17px] shadow-sm'
-            : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-purple-200 text-purple-900 font-bold text-[17px]';
+            ? 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-purple-100 border-2 border-purple-500 text-purple-950 font-bold text-[17px] shadow-sm'
+            : 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-purple-200 text-purple-900 font-bold text-[17px]';
 
           const filterBtn = document.createElement('button');
           filterBtn.type = 'button';
@@ -3269,15 +3881,32 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           filterBtn.addEventListener('click', () => {
             state.selectedBankLesson = isSelected ? 'ALL' : name;
             const singleLessonInput = document.getElementById('input-question-lesson');
+            const singleChapInput = document.getElementById('input-question-chapter');
             const bulkLessonInput = document.getElementById('input-bulk-lesson');
+            const bulkChapInput = document.getElementById('input-bulk-chapter');
+            const chapVal = currentChap === DEFAULT_CHAPTER ? '' : currentChap;
             if (singleLessonInput && !document.getElementById('editing-question-id').value) {
               singleLessonInput.value = name;
+              if (singleChapInput) singleChapInput.value = chapVal;
             }
-            if (bulkLessonInput) {
-              bulkLessonInput.value = name;
-            }
+            if (bulkLessonInput) bulkLessonInput.value = name;
+            if (bulkChapInput) bulkChapInput.value = chapVal;
             renderLessonControls();
             renderBankList();
+          });
+
+          const chapSelect = document.createElement('select');
+          chapSelect.className = 'px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-300 text-pink-900 text-[15px] font-bold cursor-pointer max-w-[190px]';
+          chapSelect.title = 'Chuyển bài này sang chương khác';
+          chapters.forEach((chap) => {
+            const opt = document.createElement('option');
+            opt.value = chap;
+            opt.textContent = '🏥 ' + chap;
+            if (chap === currentChap) opt.selected = true;
+            chapSelect.appendChild(opt);
+          });
+          chapSelect.addEventListener('change', async (e) => {
+            await assignLessonToChapter(name, e.target.value);
           });
 
           const renameBtn = document.createElement('button');
@@ -3307,6 +3936,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           });
 
           itemBox.appendChild(filterBtn);
+          itemBox.appendChild(chapSelect);
           itemBox.appendChild(renameBtn);
           managerWrap.appendChild(itemBox);
         });
@@ -3315,7 +3945,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       // Điền sẵn tên bài mặc định vào form nếu đang trống
       const singleLessonEl = document.getElementById('input-question-lesson');
       const bulkLessonEl = document.getElementById('input-bulk-lesson');
-      const fallbackLesson = state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : lessons[0];
+      const fallbackLesson = state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : (bankLessons[0] || allLessons[0]);
       if (singleLessonEl && !singleLessonEl.value.trim()) {
         singleLessonEl.value = fallbackLesson;
       }
@@ -3323,8 +3953,6 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         bulkLessonEl.value = fallbackLesson;
       }
     }
-
-    function renderQuizSection() {
       const total = state.quizOrder.length;
       const activeContent = document.getElementById('quiz-active-content');
       const emptyState = document.getElementById('quiz-empty-state');
@@ -3497,6 +4125,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         '<div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">' +
           '<div class="flex flex-wrap items-center gap-2">' +
             '<span class="px-4 py-1 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white font-bold text-[18px] shadow-sm">Câu hỏi số ' + (state.currentIndex + 1) + '</span>' +
+            '<span class="px-3.5 py-1 rounded-full bg-pink-100 border border-pink-300 text-pink-900 font-bold text-[16px]">🏥 ' + escapeHtml(getLessonChapter(currentQ.lesson)) + '</span>' +
             '<span class="px-3.5 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[16px]">📖 ' + escapeHtml(normalizeLessonName(currentQ.lesson)) + '</span>' +
           '</div>' +
           statusBadgeHtml +
@@ -3593,6 +4222,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       document.getElementById('input-image-url').value = '';
       document.getElementById('input-image-file').value = '';
       document.getElementById('input-question-lesson').value = currentLessonValue || (state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : getLessonList()[0]);
+const chapOfLesson = getLessonChapter(document.getElementById('input-question-lesson').value);
+    document.getElementById('input-question-chapter').value = chapOfLesson === DEFAULT_CHAPTER ? '' : chapOfLesson;
       updateFormImagePreview('');
       state.selectedCorrectInForm = 0;
       updateCorrectPickerUI();
@@ -3609,6 +4240,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       switchBankSubtab('single');
       document.getElementById('editing-question-id').value = q.id;
       document.getElementById('input-question-lesson').value = normalizeLessonName(q.lesson);
+const chapName = getLessonChapter(q.lesson);
+    document.getElementById('input-question-chapter').value = chapName === DEFAULT_CHAPTER ? '' : chapName;
       document.getElementById('input-question-text').value = q.question;
       document.getElementById('input-opt-A').value = q.options[0] || '';
       document.getElementById('input-opt-B').value = q.options[1] || '';
@@ -3648,21 +4281,26 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function getFilteredBankQuestions() {
-      const keyword = state.searchQuery.trim().toLowerCase();
-      return state.questions.filter((q) => {
-        const qLesson = normalizeLessonName(q.lesson);
-        if (state.selectedBankLesson !== 'ALL' && qLesson !== state.selectedBankLesson) {
-          return false;
-        }
-        if (!keyword) return true;
-        return (
-          qLesson.toLowerCase().includes(keyword) ||
-          q.question.toLowerCase().includes(keyword) ||
-          q.options.some((o) => o.toLowerCase().includes(keyword)) ||
-          (q.explanation || '').toLowerCase().includes(keyword)
-        );
-      });
-    }
+    const keyword = state.searchQuery.trim().toLowerCase();
+    return state.questions.filter((q) => {
+      const qLesson = normalizeLessonName(q.lesson);
+      const qChapter = getLessonChapter(qLesson);
+      if (state.selectedBankChapter !== 'ALL' && qChapter !== state.selectedBankChapter) {
+        return false;
+      }
+      if (state.selectedBankLesson !== 'ALL' && qLesson !== state.selectedBankLesson) {
+        return false;
+      }
+      if (!keyword) return true;
+      return (
+        qChapter.toLowerCase().includes(keyword) ||
+        qLesson.toLowerCase().includes(keyword) ||
+        q.question.toLowerCase().includes(keyword) ||
+        q.options.some((o) => o.toLowerCase().includes(keyword)) ||
+        (q.explanation || '').toLowerCase().includes(keyword)
+      );
+    });
+  }
 
     function renderBankList() {
       const container = document.getElementById('bank-questions-list');
@@ -3676,10 +4314,10 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         : filtered.length + ' / ' + state.questions.length + ' câu';
 
       if (deleteAllBtn) {
-        deleteAllBtn.textContent = state.selectedBankLesson === 'ALL'
-          ? '🗑 Xóa tất cả'
-          : '🗑 Xóa hết bài này';
-      }
+      deleteAllBtn.textContent = state.selectedBankLesson !== 'ALL'
+        ? '🗑 Xóa hết bài này'
+        : (state.selectedBankChapter !== 'ALL' ? '🗑 Xóa hết chương này' : '🗑 Xóa tất cả');
+    }
 
       if (filtered.length === 0) {
         container.innerHTML =
@@ -3732,7 +4370,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             '<div class="space-y-1.5">' +
               '<div class="flex flex-wrap items-center gap-2">' +
                 '<span class="px-3 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-[16px]">Câu ' + (displayIdx + 1) + '</span>' +
-                '<span class="px-3 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[16px]">📖 ' + escapeHtml(normalizeLessonName(q.lesson)) + '</span>' +
+                '<span class="px-3 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-pink-900 font-bold text-[16px]">🏥 ' + escapeHtml(getLessonChapter(q.lesson)) + '</span>' +
+              '<span class="px-3 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[16px]">📖 ' + escapeHtml(normalizeLessonName(q.lesson)) + '</span>' +
               '</div>' +
               '<h3 class="text-[19px] font-bold text-purple-950 leading-snug break-words whitespace-pre-line">' + escapeHtml(q.question) + '</h3>' +
             '</div>' +
@@ -3866,8 +4505,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     function buildUpdatedQuestionsJson() {
       const cleanList = state.questions.map((q) => ({
         id: q.id,
-        lesson: normalizeLessonName(q.lesson),
-        question: q.question,
+        chapter: getLessonChapter(q.lesson),
+        lesson: normalizeLessonName(q.lesson),        question: q.question,
         options: q.options,
         correct: q.correct,
         explanation: q.explanation || '',
@@ -3924,7 +4563,25 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           '\n' +
           resultHtml.slice(dEndIdx);
       }
-
+// Lưu kèm cấu trúc Chương / Chuyên khoa vào thẳng file HTML xuất ra
+      const cStartIdx = resultHtml.indexOf(CHAPTER_MARKER_START);
+      const cEndIdx = resultHtml.indexOf(CHAPTER_MARKER_END);
+      if (cStartIdx !== -1 && cEndIdx !== -1 && cEndIdx > cStartIdx) {
+        const chapterJson = JSON.stringify(
+          {
+            customChapters: state.customChapters || [],
+            lessonChapters: state.lessonChapters || {}
+          },
+          null,
+          2
+        );
+        resultHtml =
+          resultHtml.slice(0, cStartIdx + CHAPTER_MARKER_START.length) +
+          '\n' +
+          chapterJson +
+          '\n' +
+          resultHtml.slice(cEndIdx);
+      }
       return resultHtml;
     }
 
@@ -4092,6 +4749,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             .filter((item) => item && item.question && Array.isArray(item.options) && item.options.length === 4)
             .map((item, idx) => ({
               id: replaceAllMode && item.id ? String(item.id) : generateId(),
+              chapter: String(item.chapter || '').trim(),
               lesson: normalizeLessonName(item.lesson || defaultLessonForImport),
               question: String(item.question).trim(),
               options: item.options.map((o) => String(o || '').trim()),
@@ -4105,7 +4763,12 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             showToast('Không tìm thấy câu hỏi hợp lệ nào trong file JSON.', 'warning');
             return;
           }
-
+validItems.forEach((it) => {
+            if (it.chapter && it.chapter !== DEFAULT_CHAPTER) {
+              state.lessonChapters[it.lesson] = it.chapter;
+              if (!state.customChapters.includes(it.chapter)) state.customChapters.push(it.chapter);
+            }
+          });
           if (replaceAllMode) {
             const oldIds = state.questions.map((q) => q.id);
             state.questions = validItems;
@@ -4194,7 +4857,72 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       // Chuyển đổi giữa 2 tab chính
       document.getElementById('tab-btn-quiz').addEventListener('click', () => switchMainTab('quiz'));
       document.getElementById('tab-btn-bank').addEventListener('click', () => switchMainTab('bank'));
+// Chọn Chương ở Tab Làm bài & Tab Ngân hàng
+      document.getElementById('quiz-chapter-select').addEventListener('change', (e) => {
+        selectQuizChapter(e.target.value);
+      });
+      document.getElementById('bank-chapter-filter').addEventListener('change', (e) => {
+        state.selectedBankChapter = e.target.value;
+        state.selectedBankLesson = 'ALL';
+        const chapVal = state.selectedBankChapter === 'ALL' || state.selectedBankChapter === DEFAULT_CHAPTER ? '' : state.selectedBankChapter;
+        if (!document.getElementById('editing-question-id').value) {
+          document.getElementById('input-question-chapter').value = chapVal;
+        }
+        document.getElementById('input-bulk-chapter').value = chapVal;
+        renderLessonControls();
+        renderBankList();
+      });
 
+      // Tạo Chương / Chuyên khoa mới
+      async function handleAddChapter() {
+        const input = document.getElementById('input-new-chapter-name');
+        const name = input.value.trim();
+        if (!name || name === DEFAULT_CHAPTER) {
+          showToast('Vui lòng nhập tên Chương / Chuyên khoa mới!', 'warning');
+          return;
+        }
+        if (!state.customChapters.includes(name)) {
+          state.customChapters.push(name);
+          await persistChapterStructureChanges();
+        }
+        state.selectedBankChapter = name;
+        state.selectedBankLesson = 'ALL';
+        document.getElementById('input-question-chapter').value = name;
+        document.getElementById('input-bulk-chapter').value = name;
+        input.value = '';
+        renderLessonControls();
+        renderBankList();
+        showToast('Đã tạo chương "' + name + '"! Bạn có thể bấm 🧩 Gom bài để đưa các bài vào.', 'success');
+      }
+      document.getElementById('btn-add-chapter').addEventListener('click', handleAddChapter);
+      document.getElementById('input-new-chapter-name').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleAddChapter();
+        }
+      });
+
+      // Sự kiện Modal Gom bài vào chương
+      document.getElementById('assign-modal-close-x').addEventListener('click', closeAssignLessonsModal);
+      document.getElementById('assign-modal-cancel-btn').addEventListener('click', closeAssignLessonsModal);
+      document.getElementById('assign-lessons-modal-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'assign-lessons-modal-overlay') closeAssignLessonsModal();
+      });
+      document.getElementById('assign-lessons-search').addEventListener('input', (e) => {
+        renderAssignLessonsList(e.target.value);
+      });
+      document.getElementById('assign-modal-select-all-btn').addEventListener('click', () => {
+        document.querySelectorAll('.assign-lesson-checkbox').forEach((cb) => { cb.checked = true; });
+      });
+      document.getElementById('assign-modal-save-btn').addEventListener('click', saveAssignLessonsModal);
+
+      // Tự động điền chương khi nhập tên bài có sẵn trong form
+      document.getElementById('input-question-lesson').addEventListener('change', (e) => {
+        const chap = getLessonChapter(e.target.value);
+        if (chap !== DEFAULT_CHAPTER) {
+          document.getElementById('input-question-chapter').value = chap;
+        }
+      });
       // Chọn bài học ở Tab Làm bài & Tab Ngân hàng
       document.getElementById('quiz-lesson-select').addEventListener('change', (e) => {
         selectQuizLesson(e.target.value);
@@ -4219,11 +4947,17 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           showToast('Vui lòng nhập tên bài học mới!', 'warning');
           return;
         }
+        const chapSelectEl = document.getElementById('select-new-lesson-chapter');
+        const chosenChap = chapSelectEl ? normalizeChapterName(chapSelectEl.value) : DEFAULT_CHAPTER;
         const existing = getLessonList();
         if (!existing.includes(name)) {
           state.customLessons.push(name);
-          await handleOfflinePersistenceAfterChange();
         }
+        if (chosenChap !== DEFAULT_CHAPTER) {
+          state.lessonChapters[name] = chosenChap;
+          if (!state.customChapters.includes(chosenChap)) state.customChapters.push(chosenChap);
+        }
+        await persistChapterStructureChanges();
         state.selectedBankLesson = name;
         document.getElementById('input-question-lesson').value = name;
         document.getElementById('input-bulk-lesson').value = name;
@@ -4337,9 +5071,12 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
       // Nút xóa toàn bộ câu hỏi (hoặc toàn bộ câu hỏi của bài đang lọc)
       document.getElementById('btn-delete-all-questions').addEventListener('click', () => {
-        const targetQuestions = state.selectedBankLesson === 'ALL'
-          ? state.questions
-          : state.questions.filter((q) => normalizeLessonName(q.lesson) === state.selectedBankLesson);
+        const targetQuestions = state.questions.filter((q) => {
+          const qLesson = normalizeLessonName(q.lesson);
+          if (state.selectedBankChapter !== 'ALL' && getLessonChapter(qLesson) !== state.selectedBankChapter) return false;
+          if (state.selectedBankLesson !== 'ALL' && qLesson !== state.selectedBankLesson) return false;
+          return true;
+        });
 
         if (targetQuestions.length === 0) {
           showToast('Không có câu hỏi nào để xóa trong mục này!', 'info');
@@ -4505,6 +5242,12 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
         const editingId = document.getElementById('editing-question-id').value.trim();
         const lesson = normalizeLessonName(document.getElementById('input-question-lesson').value);
+const chapterInputVal = document.getElementById('input-question-chapter').value.trim();
+      const chapter = chapterInputVal ? normalizeChapterName(chapterInputVal) : getLessonChapter(lesson);
+      if (chapter !== DEFAULT_CHAPTER) {
+        state.lessonChapters[lesson] = chapter;
+        if (!state.customChapters.includes(chapter)) state.customChapters.push(chapter);
+      }
         const questionText = document.getElementById('input-question-text').value.trim();
         const optA = document.getElementById('input-opt-A').value.trim();
         const optB = document.getElementById('input-opt-B').value.trim();
@@ -4521,6 +5264,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         const existing = editingId ? getQuestionById(editingId) : null;
         const qObj = {
           id: editingId || generateId(),
+chapter,
           lesson,
           question: questionText,
           options: [optA, optB, optC, optD],
@@ -4567,7 +5311,11 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
       document.getElementById('btn-process-bulk').addEventListener('click', async () => {
         const raw = document.getElementById('input-bulk-text').value;
-        const targetLesson = normalizeLessonName(document.getElementById('input-bulk-lesson').value);
+        const bulkChapVal = document.getElementById('input-bulk-chapter').value.trim();
+      if (bulkChapVal && bulkChapVal !== DEFAULT_CHAPTER) {
+        state.lessonChapters[targetLesson] = bulkChapVal;
+        if (!state.customChapters.includes(bulkChapVal)) state.customChapters.push(bulkChapVal);
+      }
         const parsed = parseBulkQuestionsText(raw, targetLesson);
         if (parsed.length === 0) {
           showToast('Không nhận diện được câu hỏi hợp lệ. Hãy kiểm tra lại định dạng A., B., C., D. và Đáp án:!', 'warning');
