@@ -2288,6 +2288,32 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         .replace(/'/g, '&#39;');
     }
 
+    function formatExplanationHtml(raw) {
+      const str = String(raw || '');
+      const imgRegex = /<img\b[^>]*\bsrc=(["'])(data:image\/[^"']+|https?:\/\/[^"']+)\1[^>]*>/gi;
+      let html = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = imgRegex.exec(str)) !== null) {
+        if (match.index > lastIndex) {
+          html += escapeHtml(str.slice(lastIndex, match.index).replace(/\n+$/, ''));
+        }
+        const safeSrc = escapeHtml(match[2]);
+        html +=
+          '<div class="my-3 flex flex-col items-center">' +
+            '<img data-zoom-src="' + safeSrc + '" src="' + safeSrc + '" alt="Hình vẽ minh họa lời giải" ' +
+            'class="max-h-80 max-w-full rounded-xl object-contain border-2 border-purple-200 bg-white p-1.5 shadow-sm cursor-zoom-in" ' +
+            'title="Nhấn để phóng to hình vẽ" />' +
+            '<span class="mt-1 text-[15px] text-purple-700 font-semibold">🔍 Nhấn vào hình để phóng to</span>' +
+          '</div>';
+        lastIndex = imgRegex.lastIndex;
+      }
+      if (lastIndex < str.length) {
+        html += escapeHtml(str.slice(lastIndex));
+      }
+      return html;
+    }
+ 
     function getQuestionById(id) {
       return state.questions.find((q) => q.id === id) || null;
     }
@@ -3505,7 +3531,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           const headingHtml = isRight
             ? '<div class="font-bold text-emerald-800 text-[19px]">🎉 Chính xác! Bạn đã chọn đúng đáp án.</div>'
             : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Đáp án chính xác là <span class="underline">' + correctLetter + '. ' + escapeHtml(correctText) + '</span></div>';
-          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích:</strong> ' + escapeHtml(currentQ.explanation) + '</div>' : '';
+          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích:</strong> ' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + headingHtml + explainTextHtml + '</div>';
         }
       } else if (qType === 'tf') {
@@ -3556,7 +3582,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         if (hasAnswered) {
           const boxClass = rightItems === 4 ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950';
           const summaryLine = '<div class="font-bold text-[19px]">' + (rightItems === 4 ? '🎉 Xuất sắc! Bạn đúng trọn vẹn 4/4 ý (+1đ).' : '📌 Bạn đúng ' + rightItems + '/4 ý (đạt ' + ptsText + ' điểm theo thang THPTQG).') + '</div>';
-          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích chi tiết:</strong>\n' + escapeHtml(currentQ.explanation) + '</div>' : '';
+          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích chi tiết:</strong>\n' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + summaryLine + explainTextHtml + '</div>';
         }
       } else if (qType === 'short') {
@@ -3582,7 +3608,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           const headingHtml = isRight
             ? '<div class="font-bold text-emerald-800 text-[19px]">🎉 Chính xác! Đáp số của bạn hoàn toàn đúng.</div>'
             : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Bạn nhập "' + escapeHtml(userAns) + '", đáp số đúng là <span class="underline">' + escapeHtml(formattedExpected) + '</span></div>';
-          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Hướng dẫn giải:</strong>\n' + escapeHtml(currentQ.explanation) + '</div>' : '';
+          const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Hướng dẫn giải:</strong>\n' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + headingHtml + explainTextHtml + '</div>';
         }
       } else {
@@ -3606,7 +3632,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           feedbackHtml =
             '<div class="mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-indigo-50/90 border-indigo-300 text-indigo-950 animate-fade-up">' +
               '<div class="font-bold text-indigo-900 text-[19px] mb-2">📘 Lời giải chi tiết:</div>' +
-              '<div class="text-[18px] leading-relaxed whitespace-pre-line">' + escapeHtml(solText) + '</div>' +
+              '<div class="text-[18px] leading-relaxed whitespace-pre-line">' + formatExplanationHtml(solText) + '</div>' +
               (!hasAnswered
                 ? '<div class="mt-4 pt-3 border-t border-indigo-200 flex flex-wrap gap-3">' +
                     '<button id="btn-essay-right" type="button" class="btn-vibrant px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-[17px] shadow-sm cursor-pointer">✓ Đã làm đúng / Nắm vững</button>' +
@@ -3646,6 +3672,10 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         quizImgEl.onerror = () => { quizImgEl.onerror = null; quizImgEl.src = IMAGE_FALLBACK_URL; };
         quizImgEl.addEventListener('click', () => openImageLightbox(currentQ.image));
       }
+activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = IMAGE_FALLBACK_URL; };
+        imgEl.addEventListener('click', () => openImageLightbox(imgEl.dataset.zoomSrc));
+      });
 
       if (qType === 'mcq') {
         activeContent.querySelectorAll('[data-option-index]').forEach((btn) => {
@@ -3953,7 +3983,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         }
 
         const explainHtml = q.explanation
-          ? '<div class="mt-3 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-[17px] whitespace-pre-line"><strong>💡 Giải thích / Lời giải:</strong> ' + escapeHtml(q.explanation) + '</div>'
+          ? '<div class="mt-3 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-[17px] whitespace-pre-line"><strong>💡 Giải thích / Lời giải:</strong> ' + formatExplanationHtml(q.explanation) + '</div>'
           : '';
 
         const bankImageHtml = q.image
@@ -3980,11 +4010,10 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           bodyPreviewHtml +
           explainHtml;
 
-        const thumbImg = card.querySelector('[data-zoom-src]');
-        if (thumbImg) {
+        card.querySelectorAll('[data-zoom-src]').forEach((thumbImg) => {
           thumbImg.onerror = () => { thumbImg.onerror = null; thumbImg.src = IMAGE_FALLBACK_URL; };
-          thumbImg.addEventListener('click', () => openImageLightbox(q.image));
-        }
+          thumbImg.addEventListener('click', () => openImageLightbox(thumbImg.dataset.zoomSrc));
+        });
 
         card.querySelector('[data-edit-id]').addEventListener('click', () => startEditQuestion(q.id));
         card.querySelector('[data-delete-id]').addEventListener('click', () => {
