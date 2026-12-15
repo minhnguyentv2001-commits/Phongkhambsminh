@@ -738,6 +738,46 @@
               </button>
             </div>
           </div>
+          <!-- Thanh công cụ chọn xóa hàng loạt / xóa tất cả Chương -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-toggle-bulk-chapters"
+                type="button"
+                class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-800 font-bold text-[16px] cursor-pointer"
+              >
+                ☑️ Chọn xóa nhiều chương
+              </button>
+              <button
+                id="btn-delete-all-chapters"
+                type="button"
+                class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold text-[16px] shadow-sm cursor-pointer"
+              >
+                💥 Xóa tất cả chương
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh điều khiển nổi khi đang tích chọn nhiều Chương -->
+          <div id="bulk-chapters-bar" class="hidden sticky top-2 z-20 mb-3 p-3.5 rounded-2xl bg-rose-50/95 backdrop-blur border-2 border-rose-400 shadow-lg space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="bulk-chapters-count" class="font-bold text-rose-950 text-[17px]">Đã chọn: 0 chương (0 bài • 0 câu)</span>
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-select-all-chapters" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-white border border-rose-300 text-rose-900 font-bold text-[15px] cursor-pointer">☑️ Chọn tất cả</button>
+                <button id="btn-clear-selected-chapters" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-[15px] cursor-pointer">⬜ Bỏ chọn</button>
+                <button id="btn-exit-bulk-chapters" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-slate-200 text-slate-800 font-bold text-[15px] cursor-pointer">✖ Thoát chọn</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1 border-t border-rose-200">
+              <button id="btn-bulk-strip-chapters" type="button" disabled class="btn-vibrant px-4 py-2 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold text-[16px] cursor-pointer">
+                🏷️ Chỉ gỡ tên chương đã chọn (giữ câu hỏi)
+              </button>
+              <button id="btn-bulk-purge-chapters" type="button" disabled class="btn-vibrant px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-[16px] shadow-md cursor-pointer">
+                🗑 Xóa chương &amp; toàn bộ bài/câu đã chọn
+              </button>
+            </div>
+          </div>
+
           <!-- Danh sách thẻ Chương / Chuyên khoa -->
           <div id="bank-chapters-manager" class="flex flex-wrap gap-2.5"></div>
         </div>
@@ -775,6 +815,49 @@
               </button>
             </div>
           </div>
+          <!-- Thanh công cụ chọn xóa hàng loạt / xóa tất cả Bài học -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-toggle-bulk-lessons"
+                type="button"
+                class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-800 font-bold text-[16px] cursor-pointer"
+              >
+                ☑️ Chọn xóa nhiều bài
+              </button>
+              <button
+                id="btn-delete-all-lessons"
+                type="button"
+                class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-bold text-[16px] shadow-sm cursor-pointer"
+              >
+                💥 Xóa tất cả bài
+              </button>
+            </div>
+          </div>
+
+          <!-- Thanh điều khiển nổi khi đang tích chọn nhiều Bài học -->
+          <div id="bulk-lessons-bar" class="hidden sticky top-2 z-20 mb-3 p-3.5 rounded-2xl bg-rose-50/95 backdrop-blur border-2 border-rose-400 shadow-lg space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <input
+                id="input-bulk-lesson-filter"
+                type="text"
+                placeholder="🔍 Lọc nhanh tên bài cần xóa..."
+                class="flex-1 sm:max-w-xs px-3.5 py-1.5 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none bg-white text-[16px]"
+              />
+              <span id="bulk-lessons-count" class="font-bold text-rose-950 text-[17px]">Đã chọn: 0 bài (0 câu hỏi)</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-rose-200">
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-select-all-lessons" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-white border border-rose-300 text-rose-900 font-bold text-[15px] cursor-pointer">☑️ Chọn tất cả đang hiện</button>
+                <button id="btn-clear-selected-lessons" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-[15px] cursor-pointer">⬜ Bỏ chọn</button>
+                <button id="btn-exit-bulk-lessons" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-slate-200 text-slate-800 font-bold text-[15px] cursor-pointer">✖ Thoát chọn</button>
+              </div>
+              <button id="btn-bulk-delete-lessons" type="button" disabled class="btn-vibrant px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-[16px] shadow-md cursor-pointer">
+                🗑 Xóa các bài đã chọn
+              </button>
+            </div>
+          </div>
+
           <!-- Danh sách thẻ bài học -->
           <div id="bank-lessons-manager" class="flex flex-wrap gap-2.5"></div>
         </div>
@@ -1383,6 +1466,51 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     </div>
   </div>
   <!-- ========================================================= -->
+  <!-- MODAL CHỌN KIỂU XÓA CHƯƠNG (GỠ TÊN HOẶC XÓA KÈM CÂU HỎI)  -->
+  <!-- ========================================================= -->
+  <div id="chapter-delete-modal-overlay" class="hidden fixed inset-0 z-50 bg-purple-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="colorful-card rounded-3xl max-w-lg w-full p-6 border-2 border-rose-300 shadow-2xl animate-fade-up">
+      <div class="flex items-start gap-3 mb-3">
+        <div class="text-3xl shrink-0">🗑️</div>
+        <div class="flex-1 min-w-0">
+          <h3 id="chapter-delete-modal-title" class="text-[22px] font-bold text-purple-950">Xóa Chương / Chuyên khoa</h3>
+          <p id="chapter-delete-modal-message" class="text-[18px] text-slate-700 mt-1.5 break-words"></p>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 mt-4">
+        <button
+          id="btn-chapter-delete-keep"
+          type="button"
+          class="btn-vibrant w-full text-left px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 font-bold text-[17px] cursor-pointer"
+        >
+          🏷️ Chỉ gỡ tên Chương — Giữ nguyên 100% bài học &amp; câu hỏi
+          <span class="block text-[15px] font-normal text-amber-900 mt-0.5">Các bài học bên trong sẽ tự chuyển về mục "Chưa phân chương".</span>
+        </button>
+
+        <button
+          id="btn-chapter-delete-purge"
+          type="button"
+          class="btn-vibrant w-full text-left px-4 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-[17px] shadow-md cursor-pointer"
+        >
+          💥 Xóa sạch Chương + toàn bộ Bài học &amp; Câu hỏi bên trong
+          <span class="block text-[15px] font-normal text-rose-100 mt-0.5">Thao tác này không thể hoàn tác — toàn bộ câu hỏi thuộc chương sẽ bị xóa.</span>
+        </button>
+      </div>
+
+      <div class="flex justify-end mt-5">
+        <button
+          id="btn-chapter-delete-cancel"
+          type="button"
+          class="btn-vibrant px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-[18px] cursor-pointer"
+        >
+          Hủy bỏ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- MODAL PHÓNG TO HÌNH ẢNH (LIGHTBOX)                        -->
   <!-- ========================================================= -->
   <div id="image-lightbox-overlay" class="hidden fixed inset-0 z-50 bg-purple-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1619,6 +1747,12 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
       selectedBankChapter: 'ALL',
       selectedBankLesson: 'ALL',
       assignModalTargetChapter: '',
+      bulkSelectChaptersMode: false,
+      selectedChaptersForDelete: [],
+      bulkSelectLessonsMode: false,
+      selectedLessonsForDelete: [],
+      bulkLessonFilterQuery: '',
+      chapterDeleteModalTargets: [],
       quizOrder: [], // Mảng chứa các ID câu hỏi theo thứ tự làm bài hiện tại
       currentIndex: 0,
       userAnswers: {}, // { [questionId]: selectedOptionIndex }
@@ -2526,9 +2660,6 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
           lessons.push(cleaned);
         }
       });
-      if (lessons.length === 0) {
-        lessons.push(DEFAULT_LESSON);
-      }
       return lessons;
     }
 
@@ -2554,7 +2685,7 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
       Object.values(state.lessonChapters || {}).forEach(addChapter);
       getLessonList().forEach((lesson) => addChapter(getLessonChapter(lesson)));
 
-      if (hasDefault || chapters.length === 0) {
+      if (hasDefault) {
         chapters.push(DEFAULT_CHAPTER);
       }
       return chapters;
@@ -2648,6 +2779,219 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
       if (state.selectedBankChapter === chapterName) state.selectedBankChapter = 'ALL';
       await persistChapterStructureChanges();
       showToast('Đã gỡ chương "' + chapterName + '" (các bài học bên trong đã chuyển về Chưa phân chương).', 'info');
+    }
+
+    function cleanupWrongIds(deletedQuestionIds) {
+      if (!Array.isArray(deletedQuestionIds) || deletedQuestionIds.length === 0) return;
+      const delSet = new Set(deletedQuestionIds);
+      state.wrongQuestionIds = (state.wrongQuestionIds || []).filter((id) => !delSet.has(id));
+      saveWrongIds(state.wrongQuestionIds);
+    }
+
+    function openChapterDeleteModal(chapterNames, customTitle) {
+      const uniqueTargets = Array.from(new Set((chapterNames || []).filter(Boolean)));
+      if (uniqueTargets.length === 0) {
+        showToast('Chưa có chương nào được chọn để xóa!', 'warning');
+        return;
+      }
+
+      const targetSet = new Set(uniqueTargets);
+      const affectedLessons = getLessonList().filter((l) => targetSet.has(getLessonChapter(l)));
+      const affectedQuestions = state.questions.filter((q) => targetSet.has(getLessonChapter(q.lesson)));
+      const nonDefaultCount = uniqueTargets.filter((c) => c !== DEFAULT_CHAPTER).length;
+
+      state.chapterDeleteModalTargets = uniqueTargets;
+      document.getElementById('chapter-delete-modal-title').textContent =
+        customTitle || (uniqueTargets.length === 1 ? 'Xóa chương "' + uniqueTargets[0] + '"' : 'Xóa ' + uniqueTargets.length + ' chương đã chọn');
+      document.getElementById('chapter-delete-modal-message').textContent =
+        'Phạm vi ảnh hưởng: ' + uniqueTargets.length + ' chương • ' + affectedLessons.length + ' bài học • ' + affectedQuestions.length + ' câu hỏi. Hãy chọn cách xóa bạn muốn:';
+
+      const keepBtn = document.getElementById('btn-chapter-delete-keep');
+      if (keepBtn) {
+        keepBtn.classList.toggle('hidden', nonDefaultCount === 0);
+      }
+
+      document.getElementById('chapter-delete-modal-overlay').classList.remove('hidden');
+    }
+
+    function closeChapterDeleteModal() {
+      document.getElementById('chapter-delete-modal-overlay').classList.add('hidden');
+      state.chapterDeleteModalTargets = [];
+    }
+
+    async function deleteSelectedChapters(chapterNames, deleteQuestionsToo) {
+      const uniqueTargets = Array.from(new Set((chapterNames || []).filter(Boolean)));
+      if (uniqueTargets.length === 0) return;
+
+      const targetSet = new Set(uniqueTargets);
+
+      if (!deleteQuestionsToo) {
+        const removableChapters = uniqueTargets.filter((c) => c !== DEFAULT_CHAPTER);
+        if (removableChapters.length === 0) {
+          showToast('Mục "Chưa phân chương" là nhóm mặc định — hãy chọn chế độ xóa kèm câu hỏi nếu bạn muốn xóa sạch bài bên trong.', 'info');
+          return;
+        }
+        const remSet = new Set(removableChapters);
+        state.customChapters = state.customChapters.filter((c) => !remSet.has(c));
+        Object.keys(state.lessonChapters).forEach((lesson) => {
+          if (remSet.has(state.lessonChapters[lesson])) {
+            delete state.lessonChapters[lesson];
+          }
+        });
+        if (remSet.has(state.selectedQuizChapter)) state.selectedQuizChapter = 'ALL';
+        if (remSet.has(state.selectedBankChapter)) state.selectedBankChapter = 'ALL';
+        state.selectedChaptersForDelete = state.selectedChaptersForDelete.filter((c) => !remSet.has(c));
+        state.bulkSelectChaptersMode = false;
+        await persistChapterStructureChanges();
+        showToast('Đã gỡ tên ' + removableChapters.length + ' chương (toàn bộ bài học & câu hỏi vẫn được giữ nguyên)!', 'info');
+        return;
+      }
+
+      // Chế độ xóa sạch chương + toàn bộ bài học & câu hỏi bên trong
+      const affectedLessons = getLessonList().filter((l) => targetSet.has(getLessonChapter(l)));
+      const affectedLessonSet = new Set(affectedLessons);
+      const idsToDelete = state.questions
+        .filter((q) => targetSet.has(getLessonChapter(q.lesson)))
+        .map((q) => q.id);
+
+      state.customChapters = state.customChapters.filter((c) => !targetSet.has(c));
+      state.customLessons = state.customLessons.filter((l) => !affectedLessonSet.has(normalizeLessonName(l)));
+      Object.keys(state.lessonChapters).forEach((lesson) => {
+        if (targetSet.has(state.lessonChapters[lesson]) || affectedLessonSet.has(lesson)) {
+          delete state.lessonChapters[lesson];
+        }
+      });
+
+      if (targetSet.has(state.selectedQuizChapter)) state.selectedQuizChapter = 'ALL';
+      if (targetSet.has(state.selectedBankChapter)) state.selectedBankChapter = 'ALL';
+      if (affectedLessonSet.has(state.selectedQuizLesson)) state.selectedQuizLesson = 'ALL';
+      if (affectedLessonSet.has(state.selectedBankLesson)) state.selectedBankLesson = 'ALL';
+
+      state.selectedChaptersForDelete = [];
+      state.selectedLessonsForDelete = state.selectedLessonsForDelete.filter((l) => !affectedLessonSet.has(l));
+      state.bulkSelectChaptersMode = false;
+
+      const editingId = document.getElementById('editing-question-id').value;
+      if (editingId && idsToDelete.includes(editingId)) {
+        resetSingleQuestionForm();
+      }
+
+      cleanupWrongIds(idsToDelete);
+      applyLessonChaptersToQuestions();
+
+      if (idsToDelete.length > 0) {
+        await persistDeleteManyQuestions(idsToDelete);
+      } else {
+        await persistChapterStructureChanges();
+      }
+
+      showToast(
+        'Đã xóa sạch ' + uniqueTargets.length + ' chương, ' + affectedLessons.length + ' bài học và ' + idsToDelete.length + ' câu hỏi!',
+        'info'
+      );
+    }
+
+    async function deleteSelectedLessons(lessonNames) {
+      const uniqueTargets = Array.from(new Set((lessonNames || []).map(normalizeLessonName).filter(Boolean)));
+      if (uniqueTargets.length === 0) return;
+
+      const targetSet = new Set(uniqueTargets);
+      const idsToDelete = state.questions
+        .filter((q) => targetSet.has(normalizeLessonName(q.lesson)))
+        .map((q) => q.id);
+
+      state.customLessons = state.customLessons.filter((l) => !targetSet.has(normalizeLessonName(l)));
+      uniqueTargets.forEach((l) => {
+        delete state.lessonChapters[l];
+      });
+
+      if (targetSet.has(state.selectedQuizLesson)) state.selectedQuizLesson = 'ALL';
+      if (targetSet.has(state.selectedBankLesson)) state.selectedBankLesson = 'ALL';
+
+      state.selectedLessonsForDelete = state.selectedLessonsForDelete.filter((l) => !targetSet.has(l));
+      state.bulkSelectLessonsMode = false;
+      state.bulkLessonFilterQuery = '';
+      const filterInput = document.getElementById('input-bulk-lesson-filter');
+      if (filterInput) filterInput.value = '';
+
+      const editingId = document.getElementById('editing-question-id').value;
+      if (editingId && idsToDelete.includes(editingId)) {
+        resetSingleQuestionForm();
+      }
+
+      cleanupWrongIds(idsToDelete);
+      applyLessonChaptersToQuestions();
+
+      if (idsToDelete.length > 0) {
+        await persistDeleteManyQuestions(idsToDelete);
+      } else {
+        await persistChapterStructureChanges();
+      }
+
+      showToast('Đã xóa ' + uniqueTargets.length + ' bài học và ' + idsToDelete.length + ' câu hỏi thuộc các bài này!', 'info');
+    }
+
+    function updateBulkDeleteBarsUI() {
+      // 1. Thanh chọn xóa nhiều Chương
+      const chapBar = document.getElementById('bulk-chapters-bar');
+      const chapToggleBtn = document.getElementById('btn-toggle-bulk-chapters');
+      const chapCountEl = document.getElementById('bulk-chapters-count');
+      const stripBtn = document.getElementById('btn-bulk-strip-chapters');
+      const purgeBtn = document.getElementById('btn-bulk-purge-chapters');
+
+      const existingChapters = new Set(getChapterList());
+      state.selectedChaptersForDelete = state.selectedChaptersForDelete.filter((c) => existingChapters.has(c));
+
+      if (chapBar) chapBar.classList.toggle('hidden', !state.bulkSelectChaptersMode);
+      if (chapToggleBtn) {
+        chapToggleBtn.textContent = state.bulkSelectChaptersMode ? '✖ Đóng chế độ chọn chương' : '☑️ Chọn xóa nhiều chương';
+      }
+
+      if (chapCountEl && stripBtn && purgeBtn) {
+        const selSet = new Set(state.selectedChaptersForDelete);
+        const selCount = selSet.size;
+        const lessonCount = getLessonList().filter((l) => selSet.has(getLessonChapter(l))).length;
+        const qCount = state.questions.filter((q) => selSet.has(getLessonChapter(q.lesson))).length;
+        const stripableCount = state.selectedChaptersForDelete.filter((c) => c !== DEFAULT_CHAPTER).length;
+
+        chapCountEl.textContent = 'Đã chọn: ' + selCount + ' chương (' + lessonCount + ' bài • ' + qCount + ' câu)';
+        stripBtn.disabled = stripableCount === 0;
+        purgeBtn.disabled = selCount === 0;
+        purgeBtn.textContent = selCount > 0
+          ? '🗑 Xóa ' + selCount + ' chương & ' + qCount + ' câu đã chọn'
+          : '🗑 Xóa chương & toàn bộ bài/câu đã chọn';
+      }
+
+      // 2. Thanh chọn xóa nhiều Bài học
+      const lessonBar = document.getElementById('bulk-lessons-bar');
+      const lessonToggleBtn = document.getElementById('btn-toggle-bulk-lessons');
+      const deleteAllLessonsBtn = document.getElementById('btn-delete-all-lessons');
+      const lessonCountEl = document.getElementById('bulk-lessons-count');
+      const bulkDelLessonsBtn = document.getElementById('btn-bulk-delete-lessons');
+
+      const existingLessons = new Set(getLessonList());
+      state.selectedLessonsForDelete = state.selectedLessonsForDelete.filter((l) => existingLessons.has(l));
+
+      if (lessonBar) lessonBar.classList.toggle('hidden', !state.bulkSelectLessonsMode);
+      if (lessonToggleBtn) {
+        lessonToggleBtn.textContent = state.bulkSelectLessonsMode ? '✖ Đóng chế độ chọn bài' : '☑️ Chọn xóa nhiều bài';
+      }
+      if (deleteAllLessonsBtn) {
+        deleteAllLessonsBtn.textContent = state.selectedBankChapter !== 'ALL'
+          ? '💥 Xóa tất cả bài trong chương này'
+          : '💥 Xóa tất cả bài học';
+      }
+
+      if (lessonCountEl && bulkDelLessonsBtn) {
+        const selSet = new Set(state.selectedLessonsForDelete);
+        const selCount = selSet.size;
+        const qCount = state.questions.filter((q) => selSet.has(normalizeLessonName(q.lesson))).length;
+        lessonCountEl.textContent = 'Đã chọn: ' + selCount + ' bài (' + qCount + ' câu hỏi)';
+        bulkDelLessonsBtn.disabled = selCount === 0;
+        bulkDelLessonsBtn.textContent = selCount > 0
+          ? '🗑 Xóa ' + selCount + ' bài đã chọn (' + qCount + ' câu)'
+          : '🗑 Xóa các bài đã chọn';
+      }
     }
 
     // Modal Gom nhanh nhiều bài học vào 1 chương
@@ -3738,14 +4082,15 @@ function renderLessonControls() {
       const newLessonChapSelect = document.getElementById('select-new-lesson-chapter');
       if (newLessonChapSelect) {
         const prevVal = newLessonChapSelect.value;
+        const chapterOptions = chapters.length ? chapters : [DEFAULT_CHAPTER];
         let html = '';
-        chapters.forEach((chap) => {
+        chapterOptions.forEach((chap) => {
           html += '<option value="' + escapeHtml(chap) + '">🏥 ' + escapeHtml(chap) + '</option>';
         });
         newLessonChapSelect.innerHTML = html;
-        if (state.selectedBankChapter !== 'ALL' && chapters.includes(state.selectedBankChapter)) {
+        if (state.selectedBankChapter !== 'ALL' && chapterOptions.includes(state.selectedBankChapter)) {
           newLessonChapSelect.value = state.selectedBankChapter;
-        } else if (chapters.includes(prevVal)) {
+        } else if (chapterOptions.includes(prevVal)) {
           newLessonChapSelect.value = prevVal;
         }
       }
@@ -3775,12 +4120,47 @@ function renderLessonControls() {
       const chapManagerWrap = document.getElementById('bank-chapters-manager');
       if (chapManagerWrap) {
         chapManagerWrap.innerHTML = '';
+        if (chapters.length === 0) {
+          chapManagerWrap.innerHTML = '<div class="text-[17px] text-slate-600 italic py-1">Chưa có chương / chuyên khoa nào.</div>';
+        }
         chapters.forEach((chap) => {
           const count = countQuestionsInChapter(chap);
           const lessonCount = getLessonsInChapter(chap).length;
           const isSelected = state.selectedBankChapter === chap;
+          const isCheckedForDelete = state.selectedChaptersForDelete.includes(chap);
 
           const box = document.createElement('div');
+          if (state.bulkSelectChaptersMode) {
+            box.className = isCheckedForDelete
+              ? 'inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-[17px] shadow-sm cursor-pointer select-none'
+              : 'inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white border-2 border-pink-200 hover:border-rose-400 text-purple-950 font-bold text-[17px] cursor-pointer select-none';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = isCheckedForDelete;
+            cb.className = 'w-5 h-5 accent-rose-600 cursor-pointer shrink-0';
+            const toggleChapSelection = () => {
+              if (state.selectedChaptersForDelete.includes(chap)) {
+                state.selectedChaptersForDelete = state.selectedChaptersForDelete.filter((c) => c !== chap);
+              } else {
+                state.selectedChaptersForDelete.push(chap);
+              }
+              renderLessonControls();
+            };
+            cb.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleChapSelection();
+            });
+            box.addEventListener('click', toggleChapSelection);
+
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = '🏥 ' + chap + ' (' + lessonCount + ' bài • ' + count + ' câu)';
+            box.appendChild(cb);
+            box.appendChild(labelSpan);
+            chapManagerWrap.appendChild(box);
+            return;
+          }
+
           box.className = isSelected
             ? 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-pink-100 border-2 border-pink-500 text-purple-950 font-bold text-[17px] shadow-sm'
             : 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-pink-200 text-purple-950 font-bold text-[17px]';
@@ -3841,17 +4221,8 @@ function renderLessonControls() {
             delBtn.type = 'button';
             delBtn.className = 'px-2 py-0.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 text-[15px] cursor-pointer hover:bg-rose-200';
             delBtn.textContent = '🗑';
-            delBtn.title = 'Xóa tên chương (không xóa câu hỏi)';
-            delBtn.addEventListener('click', () => {
-              showConfirmModal({
-                title: 'Xóa chương "' + chap + '"?',
-                message: 'Các bài học và câu hỏi bên trong vẫn được giữ nguyên 100%, chỉ chuyển về mục "Chưa phân chương".',
-                confirmText: 'Xóa tên chương',
-                icon: '🗑',
-                confirmColor: 'danger',
-                onConfirm: async () => await deleteChapterKeepLessons(chap)
-              });
-            });
+            delBtn.title = 'Xóa chương này (chọn gỡ tên hoặc xóa kèm toàn bộ bài & câu hỏi)';
+            delBtn.addEventListener('click', () => openChapterDeleteModal([chap]));
 
             box.appendChild(assignBtn);
             box.appendChild(renameBtn);
@@ -3862,15 +4233,62 @@ function renderLessonControls() {
         });
       }
 
-      // --- TAB 2: THẺ QUẢN LÝ BÀI HỌC (KÈM DROPDOWN ĐỔI CHƯƠNG NHANH) ---
+      // --- TAB 2: THẺ QUẢN LÝ BÀI HỌC (KÈM DROPDOWN ĐỔI CHƯƠNG, XÓA ĐƠN & CHỌN XÓA NHIỀU) ---
       const managerWrap = document.getElementById('bank-lessons-manager');
       if (managerWrap) {
         managerWrap.innerHTML = '';
-        bankLessons.forEach((name) => {
+        const bulkKw = state.bulkSelectLessonsMode ? state.bulkLessonFilterQuery.trim().toLowerCase() : '';
+        const visibleLessons = bankLessons.filter((name) => !bulkKw || name.toLowerCase().includes(bulkKw));
+
+        if (visibleLessons.length === 0) {
+          managerWrap.innerHTML = '<div class="text-[17px] text-slate-600 italic py-1">' +
+            (bankLessons.length === 0 ? 'Chưa có bài học nào trong mục này.' : 'Không có bài học nào khớp từ khóa lọc.') +
+            '</div>';
+        }
+
+        visibleLessons.forEach((name) => {
           const count = countQuestionsInLesson(name);
           const currentChap = getLessonChapter(name);
           const isSelected = state.selectedBankLesson === name;
+          const isCheckedForDelete = state.selectedLessonsForDelete.includes(name);
+
           const itemBox = document.createElement('div');
+          if (state.bulkSelectLessonsMode) {
+            itemBox.className = isCheckedForDelete
+              ? 'inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-bold text-[17px] shadow-sm cursor-pointer select-none'
+              : 'inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white border-2 border-purple-200 hover:border-rose-400 text-purple-950 font-bold text-[17px] cursor-pointer select-none';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = isCheckedForDelete;
+            cb.className = 'w-5 h-5 accent-rose-600 cursor-pointer shrink-0';
+            const toggleLessonSelection = () => {
+              if (state.selectedLessonsForDelete.includes(name)) {
+                state.selectedLessonsForDelete = state.selectedLessonsForDelete.filter((l) => l !== name);
+              } else {
+                state.selectedLessonsForDelete.push(name);
+              }
+              renderLessonControls();
+            };
+            cb.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleLessonSelection();
+            });
+            itemBox.addEventListener('click', toggleLessonSelection);
+
+            const labelSpan = document.createElement('span');
+            labelSpan.textContent = '📖 ' + name + ' (' + count + ' câu)';
+            const chapTag = document.createElement('span');
+            chapTag.className = 'px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-200 text-pink-900 text-[14px]';
+            chapTag.textContent = '🏥 ' + currentChap;
+
+            itemBox.appendChild(cb);
+            itemBox.appendChild(labelSpan);
+            itemBox.appendChild(chapTag);
+            managerWrap.appendChild(itemBox);
+            return;
+          }
+
           itemBox.className = isSelected
             ? 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-purple-100 border-2 border-purple-500 text-purple-950 font-bold text-[17px] shadow-sm'
             : 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-purple-200 text-purple-900 font-bold text-[17px]';
@@ -3900,7 +4318,8 @@ function renderLessonControls() {
           const chapSelect = document.createElement('select');
           chapSelect.className = 'px-2 py-0.5 rounded-lg bg-pink-50 border border-pink-300 text-pink-900 text-[15px] font-bold cursor-pointer max-w-[190px]';
           chapSelect.title = 'Chuyển bài này sang chương khác';
-          chapters.forEach((chap) => {
+          const chapSelectList = chapters.length ? chapters : [DEFAULT_CHAPTER];
+          chapSelectList.forEach((chap) => {
             const opt = document.createElement('option');
             opt.value = chap;
             opt.textContent = '🏥 ' + chap;
@@ -3937,17 +4356,39 @@ function renderLessonControls() {
             });
           });
 
+          const delLessonBtn = document.createElement('button');
+          delLessonBtn.type = 'button';
+          delLessonBtn.className = 'px-2 py-0.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-800 text-[15px] cursor-pointer hover:bg-rose-200';
+          delLessonBtn.textContent = '🗑';
+          delLessonBtn.title = 'Xóa bài học này và toàn bộ câu hỏi bên trong';
+          delLessonBtn.addEventListener('click', () => {
+            showConfirmModal({
+              title: 'Xóa bài "' + name + '"?',
+              message: 'Thao tác này sẽ xóa bài "' + name + '" cùng toàn bộ ' + count + ' câu hỏi bên trong. Không thể hoàn tác.',
+              confirmText: 'Xóa bài ngay',
+              icon: '🗑',
+              confirmColor: 'danger',
+              onConfirm: async () => await deleteSelectedLessons([name])
+            });
+          });
+
           itemBox.appendChild(filterBtn);
           itemBox.appendChild(chapSelect);
           itemBox.appendChild(renameBtn);
+          itemBox.appendChild(delLessonBtn);
           managerWrap.appendChild(itemBox);
         });
       }
 
+      // Cập nhật thanh đếm số lượng chọn xóa hàng loạt
+      updateBulkDeleteBarsUI();
+
       // Điền sẵn tên bài mặc định vào form nếu đang trống
       const singleLessonEl = document.getElementById('input-question-lesson');
       const bulkLessonEl = document.getElementById('input-bulk-lesson');
-      const fallbackLesson = state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : (bankLessons[0] || allLessons[0]);
+      const fallbackLesson = state.selectedBankLesson !== 'ALL'
+        ? state.selectedBankLesson
+        : (bankLessons[0] || allLessons[0] || DEFAULT_LESSON);
       if (singleLessonEl && !singleLessonEl.value.trim()) {
         singleLessonEl.value = fallbackLesson;
       }
@@ -4225,7 +4666,7 @@ function renderLessonControls() {
       document.getElementById('input-explanation').value = '';
       document.getElementById('input-image-url').value = '';
       document.getElementById('input-image-file').value = '';
-      document.getElementById('input-question-lesson').value = currentLessonValue || (state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : getLessonList()[0]);
+      document.getElementById('input-question-lesson').value = currentLessonValue || (state.selectedBankLesson !== 'ALL' ? state.selectedBankLesson : (getLessonList()[0] || DEFAULT_LESSON));
 const chapOfLesson = getLessonChapter(document.getElementById('input-question-lesson').value);
     document.getElementById('input-question-chapter').value = chapOfLesson === DEFAULT_CHAPTER ? '' : chapOfLesson;
       updateFormImagePreview('');
@@ -4920,6 +5361,162 @@ validItems.forEach((it) => {
       });
       document.getElementById('assign-modal-save-btn').addEventListener('click', saveAssignLessonsModal);
 
+      // --- SỰ KIỆN XÓA HÀNG LOẠT & XÓA TẤT CẢ CHƯƠNG ---
+      document.getElementById('btn-toggle-bulk-chapters').addEventListener('click', () => {
+        state.bulkSelectChaptersMode = !state.bulkSelectChaptersMode;
+        if (!state.bulkSelectChaptersMode) state.selectedChaptersForDelete = [];
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-exit-bulk-chapters').addEventListener('click', () => {
+        state.bulkSelectChaptersMode = false;
+        state.selectedChaptersForDelete = [];
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-select-all-chapters').addEventListener('click', () => {
+        state.selectedChaptersForDelete = [...getChapterList()];
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-clear-selected-chapters').addEventListener('click', () => {
+        state.selectedChaptersForDelete = [];
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-bulk-strip-chapters').addEventListener('click', () => {
+        const removable = state.selectedChaptersForDelete.filter((c) => c !== DEFAULT_CHAPTER);
+        if (removable.length === 0) return;
+        showConfirmModal({
+          title: 'Gỡ tên ' + removable.length + ' chương đã chọn?',
+          message: 'Chỉ xóa tên ' + removable.length + ' chương này. Toàn bộ bài học và câu hỏi bên trong được giữ nguyên 100% và chuyển về "Chưa phân chương".',
+          confirmText: 'Gỡ tên chương',
+          icon: '🏷️',
+          confirmColor: 'primary',
+          onConfirm: async () => await deleteSelectedChapters(removable, false)
+        });
+      });
+
+      document.getElementById('btn-bulk-purge-chapters').addEventListener('click', () => {
+        const targets = [...state.selectedChaptersForDelete];
+        if (targets.length === 0) return;
+        const targetSet = new Set(targets);
+        const lessonCount = getLessonList().filter((l) => targetSet.has(getLessonChapter(l))).length;
+        const qCount = state.questions.filter((q) => targetSet.has(getLessonChapter(q.lesson))).length;
+        showConfirmModal({
+          title: 'Xóa sạch ' + targets.length + ' chương đã chọn?',
+          message: 'Thao tác này sẽ xóa vĩnh viễn ' + targets.length + ' chương, ' + lessonCount + ' bài học và ' + qCount + ' câu hỏi bên trong. Không thể hoàn tác!',
+          confirmText: 'Xóa sạch ngay',
+          icon: '💥',
+          confirmColor: 'danger',
+          onConfirm: async () => await deleteSelectedChapters(targets, true)
+        });
+      });
+
+      document.getElementById('btn-delete-all-chapters').addEventListener('click', () => {
+        const allChapters = getChapterList();
+        if (allChapters.length === 0) {
+          showToast('Hiện không có chương nào để xóa!', 'info');
+          return;
+        }
+        openChapterDeleteModal(allChapters, 'Xóa tất cả ' + allChapters.length + ' chương?');
+      });
+
+      // --- MODAL CHỌN KIỂU XÓA CHƯƠNG ---
+      document.getElementById('btn-chapter-delete-keep').addEventListener('click', async () => {
+        const targets = [...state.chapterDeleteModalTargets];
+        closeChapterDeleteModal();
+        await deleteSelectedChapters(targets, false);
+      });
+
+      document.getElementById('btn-chapter-delete-purge').addEventListener('click', async () => {
+        const targets = [...state.chapterDeleteModalTargets];
+        closeChapterDeleteModal();
+        await deleteSelectedChapters(targets, true);
+      });
+
+      document.getElementById('btn-chapter-delete-cancel').addEventListener('click', closeChapterDeleteModal);
+      document.getElementById('chapter-delete-modal-overlay').addEventListener('click', (e) => {
+        if (e.target.id === 'chapter-delete-modal-overlay') closeChapterDeleteModal();
+      });
+
+      // --- SỰ KIỆN XÓA HÀNG LOẠT & XÓA TẤT CẢ BÀI HỌC ---
+      document.getElementById('btn-toggle-bulk-lessons').addEventListener('click', () => {
+        state.bulkSelectLessonsMode = !state.bulkSelectLessonsMode;
+        if (!state.bulkSelectLessonsMode) {
+          state.selectedLessonsForDelete = [];
+          state.bulkLessonFilterQuery = '';
+          const inp = document.getElementById('input-bulk-lesson-filter');
+          if (inp) inp.value = '';
+        }
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-exit-bulk-lessons').addEventListener('click', () => {
+        state.bulkSelectLessonsMode = false;
+        state.selectedLessonsForDelete = [];
+        state.bulkLessonFilterQuery = '';
+        const inp = document.getElementById('input-bulk-lesson-filter');
+        if (inp) inp.value = '';
+        renderLessonControls();
+      });
+
+      document.getElementById('input-bulk-lesson-filter').addEventListener('input', (e) => {
+        state.bulkLessonFilterQuery = e.target.value;
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-select-all-lessons').addEventListener('click', () => {
+        const kw = state.bulkLessonFilterQuery.trim().toLowerCase();
+        const visible = getLessonsInChapter(state.selectedBankChapter)
+          .filter((name) => !kw || name.toLowerCase().includes(kw));
+        const merged = new Set(state.selectedLessonsForDelete.concat(visible));
+        state.selectedLessonsForDelete = Array.from(merged);
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-clear-selected-lessons').addEventListener('click', () => {
+        state.selectedLessonsForDelete = [];
+        renderLessonControls();
+      });
+
+      document.getElementById('btn-bulk-delete-lessons').addEventListener('click', () => {
+        const targets = [...state.selectedLessonsForDelete];
+        if (targets.length === 0) return;
+        const targetSet = new Set(targets);
+        const qCount = state.questions.filter((q) => targetSet.has(normalizeLessonName(q.lesson))).length;
+        showConfirmModal({
+          title: 'Xóa ' + targets.length + ' bài học đã chọn?',
+          message: 'Thao tác này sẽ xóa vĩnh viễn ' + targets.length + ' bài học cùng toàn bộ ' + qCount + ' câu hỏi bên trong. Không thể hoàn tác!',
+          confirmText: 'Xóa ngay',
+          icon: '🗑',
+          confirmColor: 'danger',
+          onConfirm: async () => await deleteSelectedLessons(targets)
+        });
+      });
+
+      document.getElementById('btn-delete-all-lessons').addEventListener('click', () => {
+        const scopeLessons = getLessonsInChapter(state.selectedBankChapter);
+        if (scopeLessons.length === 0) {
+          showToast('Không có bài học nào để xóa trong mục này!', 'info');
+          return;
+        }
+        const scopeSet = new Set(scopeLessons);
+        const qCount = state.questions.filter((q) => scopeSet.has(normalizeLessonName(q.lesson))).length;
+        const scopeText = state.selectedBankChapter !== 'ALL'
+          ? 'tất cả ' + scopeLessons.length + ' bài học trong chương "' + state.selectedBankChapter + '"'
+          : 'tất cả ' + scopeLessons.length + ' bài học trong toàn bộ ngân hàng';
+
+        showConfirmModal({
+          title: 'Xóa tất cả bài học?',
+          message: 'Bạn có chắc chắn muốn xóa ' + scopeText + ' (gồm ' + qCount + ' câu hỏi)? Thao tác này không thể hoàn tác!',
+          confirmText: 'Xóa tất cả ngay',
+          icon: '💥',
+          confirmColor: 'danger',
+          onConfirm: async () => await deleteSelectedLessons(scopeLessons)
+        });
+      });
+
       // Tự động điền chương khi nhập tên bài có sẵn trong form
       document.getElementById('input-question-lesson').addEventListener('change', (e) => {
         const chap = getLessonChapter(e.target.value);
@@ -5358,6 +5955,18 @@ chapter,
           closeImageLightbox();
           return;
         }
+        if (e.key === 'Escape' && !document.getElementById('chapter-delete-modal-overlay').classList.contains('hidden')) {
+          closeChapterDeleteModal();
+          return;
+        }
+        if (e.key === 'Escape' && !document.getElementById('assign-lessons-modal-overlay').classList.contains('hidden')) {
+          closeAssignLessonsModal();
+          return;
+        }
+        if (e.key === 'Escape' && !document.getElementById('custom-modal-overlay').classList.contains('hidden')) {
+          closeConfirmModal();
+          return;
+        }
         if (e.key === 'Escape' && !document.getElementById('sync-modal-overlay').classList.contains('hidden')) {
           closeSyncModal();
           return;
@@ -5366,6 +5975,8 @@ chapter,
         const tag = (e.target && e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         if (!document.getElementById('custom-modal-overlay').classList.contains('hidden')) return;
+        if (!document.getElementById('chapter-delete-modal-overlay').classList.contains('hidden')) return;
+        if (!document.getElementById('assign-lessons-modal-overlay').classList.contains('hidden')) return;
         if (!document.getElementById('image-lightbox-overlay').classList.contains('hidden')) return;
         if (!document.getElementById('sync-modal-overlay').classList.contains('hidden')) return;
 
