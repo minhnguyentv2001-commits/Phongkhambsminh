@@ -2103,7 +2103,17 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
     function openLocalIdb() {
       if (idbPromise) return idbPromise;
       if (!window.indexedDB) return Promise.resolve(null);
+      const proto = window.location ? window.location.protocol : '';
+      if (proto === 'content:') return Promise.resolve(null);
       idbPromise = new Promise((resolve) => {
+        let settled = false;
+        const done = (val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => done(null), 1500);
         try {
           const req = window.indexedDB.open(IDB_NAME, IDB_VERSION);
           req.onupgradeneeded = (e) => {
@@ -2112,10 +2122,11 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
               db.createObjectStore(IDB_STORE);
             }
           };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => resolve(null);
+          req.onsuccess = () => done(req.result);
+          req.onerror = () => done(null);
+          req.onblocked = () => done(null);
         } catch (e) {
-          resolve(null);
+          done(null);
         }
       });
       return idbPromise;
@@ -3739,7 +3750,7 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
       if (examCountEl && stripExamsBtn && purgeExamsBtn) {
         const selSet = new Set(state.selectedExamsForDelete);
         const selCount = selSet.size;
-        const qCount = state.questions.filter((q) => getQuestionExams(q).some((e) => selSet.has(e))).length;
+        const qCount = selCount === 0 ? 0 : state.questions.filter((q) => getQuestionExams(q).some((e) => selSet.has(e))).length;
         examCountEl.textContent = 'Đã chọn: ' + selCount + ' đề (' + qCount + ' câu hỏi)';
         stripExamsBtn.disabled = selCount === 0;
         purgeExamsBtn.disabled = selCount === 0;
@@ -3767,7 +3778,7 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
         const selSet = new Set(state.selectedChaptersForDelete);
         const selCount = selSet.size;
         const lessonCount = getLessonList().filter((l) => selSet.has(getLessonChapter(l))).length;
-        const qCount = state.questions.filter((q) => selSet.has(getLessonChapter(q.lesson))).length;
+        const qCount = selCount === 0 ? 0 : state.questions.filter((q) => selSet.has(getLessonChapter(q.lesson))).length;
         const stripableCount = state.selectedChaptersForDelete.filter((c) => c !== DEFAULT_CHAPTER).length;
 
         chapCountEl.textContent = 'Đã chọn: ' + selCount + ' chương (' + lessonCount + ' bài • ' + qCount + ' câu)';
@@ -3801,7 +3812,7 @@ const CHAPTER_MARKER_START = '/*' + ' __CHAPTERS_START__ ' + '*/';
       if (lessonCountEl && bulkDelLessonsBtn) {
         const selSet = new Set(state.selectedLessonsForDelete);
         const selCount = selSet.size;
-        const qCount = state.questions.filter((q) => selSet.has(normalizeLessonName(q.lesson))).length;
+        const qCount = selCount === 0 ? 0 : state.questions.filter((q) => selSet.has(normalizeLessonName(q.lesson))).length;
         lessonCountEl.textContent = 'Đã chọn: ' + selCount + ' bài (' + qCount + ' câu hỏi)';
         bulkDelLessonsBtn.disabled = selCount === 0;
         bulkDelLessonsBtn.textContent = selCount > 0
@@ -5936,7 +5947,7 @@ const chapName = getLessonChapter(q.lesson);
 
         const bankImageHtml = q.image
           ? '<div class="mb-3">' +
-              '<img loading="lazy" data-zoom-src="' + escapeHtml(q.image) + '" src="' + escapeHtml(q.image) + '" onerror="this.onerror=null;this.src='' + IMAGE_FALLBACK_URL + ''" alt="Hình ảnh đính kèm câu ' + displayNum + '" class="max-h-44 max-w-full rounded-xl object-contain border-2 border-purple-200 bg-purple-50/40 p-1 cursor-zoom-in" title="Nhấn để phóng to hình ảnh" />' +
+              '<img loading="lazy" data-zoom-src="' + escapeHtml(q.image) + '" src="' + escapeHtml(q.image) + '" alt="Hình ảnh đính kèm câu ' + displayNum + '" class="max-h-44 max-w-full rounded-xl object-contain border-2 border-purple-200 bg-purple-50/40 p-1 cursor-zoom-in" title="Nhấn để phóng to hình ảnh" />' +
             '</div>'
           : '';
 
@@ -7358,6 +7369,13 @@ const chapterInputVal = document.getElementById('input-question-chapter').value.
           openImageLightbox(zoomImg.dataset.zoomSrc);
         }
       });
+      document.getElementById('bank-questions-list').addEventListener('error', (e) => {
+        const target = e.target;
+        if (target && target.tagName === 'IMG' && !target.dataset.fallbackApplied) {
+          target.dataset.fallbackApplied = '1';
+          target.src = IMAGE_FALLBACK_URL;
+        }
+      }, true);
 
       // Sự kiện phân trang cho Ngân hàng câu hỏi
       ['bank-pagination-top', 'bank-pagination-bottom'].forEach((barId) => {
@@ -7743,10 +7761,16 @@ const chapterInputVal = document.getElementById('input-question-chapter').value.
       loadDriveConfig();
       rebuildIndices();
       state.wrongQuestionIds = loadSavedWrongIds();
+      syncQuizOrderWithQuestions();
       updateCorrectPickerUI();
       bindEvents();
       quizTimer.bindEvents();
-      await loadQuestionsFromLocalStorage();
+      renderAll();
+      try {
+        await loadQuestionsFromLocalStorage();
+      } catch (e) {
+        console.warn('Bỏ qua lỗi tải dữ liệu cục bộ:', e);
+      }
       syncQuizOrderWithQuestions();
       renderAll();
       initCloudStorage();
