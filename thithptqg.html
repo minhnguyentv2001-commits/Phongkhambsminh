@@ -876,17 +876,67 @@
           </div>
 
           <div>
-            <label for="input-question-text" class="block font-bold text-purple-950 text-[18px] mb-1.5">
-              Nội dung câu hỏi <span class="text-rose-600">*</span>
-            </label>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="input-question-text" class="block font-bold text-purple-950 text-[18px]">
+                Nội dung câu hỏi <span class="text-rose-600">*</span>
+              </label>
+              <span class="text-[15px] text-purple-700 font-semibold">
+                Mẹo Tiếng Anh: dùng &lt;u&gt;âm&lt;/u&gt; để gạch chân phát âm, &lt;b&gt;từ&lt;/b&gt; để in đậm
+              </span>
+            </div>
             <textarea
               id="input-question-text"
               rows="3"
               required
-              placeholder="Nhập nội dung câu hỏi trắc nghiệm THPTQG tại đây..."
+              placeholder="Nhập nội dung câu hỏi trắc nghiệm THPTQG / Tiếng Anh tại đây..."
               class="w-full p-3.5 rounded-2xl border-2 border-purple-200 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-100 bg-white text-[18px]"
             ></textarea>
           </div>
+
+          <!-- Ngữ liệu Đọc hiểu & Phần Nghe (dành cho Tiếng Anh / Ngữ văn - không bắt buộc) -->
+          <details id="form-english-extras-details" class="p-4 rounded-2xl bg-gradient-to-r from-amber-50/80 via-sky-50/70 to-indigo-50/80 border-2 border-amber-200">
+            <summary class="font-bold text-purple-950 text-[18px] cursor-pointer select-none flex items-center justify-between gap-2">
+              <span>📖🎧 Ngữ liệu Đọc hiểu &amp; Audio / Transcript nghe (không bắt buộc — dành cho Tiếng Anh)</span>
+              <span class="text-[15px] text-amber-900 font-semibold">Nhấn để mở / đóng</span>
+            </summary>
+            <div class="mt-3.5 space-y-3.5">
+              <div>
+                <label for="input-question-passage" class="block font-bold text-amber-950 text-[17px] mb-1">
+                  📖 Đoạn văn đọc hiểu / Guided Cloze (hỗ trợ &lt;b&gt;, &lt;u&gt;, &lt;i&gt;):
+                </label>
+                <textarea
+                  id="input-question-passage"
+                  rows="4"
+                  placeholder="Dán đoạn văn đọc hiểu hoặc bài điền từ (Cloze Test) vào đây..."
+                  class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white text-[17px]"
+                ></textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label for="input-question-audio" class="block font-bold text-indigo-950 text-[17px] mb-1">
+                    🔊 Link file nghe MP3 / Audio (nếu có):
+                  </label>
+                  <input
+                    id="input-question-audio"
+                    type="text"
+                    placeholder="https://...file-nghe.mp3"
+                    class="w-full p-2.5 px-3.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none bg-white text-[17px]"
+                  />
+                </div>
+                <div>
+                  <label for="input-question-transcript" class="block font-bold text-indigo-950 text-[17px] mb-1">
+                    📜 Transcript bài nghe (tự kích hoạt giọng đọc AI):
+                  </label>
+                  <textarea
+                    id="input-question-transcript"
+                    rows="2"
+                    placeholder="Dán nội dung bài nghe tiếng Anh để bật nút Nghe đọc AI..."
+                    class="w-full p-2.5 px-3.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 focus:outline-none bg-white text-[17px]"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+          </details>
 
           <!-- Đính kèm hình ảnh cho câu hỏi -->
           <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50/80 via-purple-50/70 to-pink-50/80 border-2 border-indigo-200 space-y-3">
@@ -1012,31 +1062,38 @@
             </div>
           </div>
 
-          <!-- Chọn đáp án Đúng / Sai cho từng ý (Phần II) -->
-          <div id="form-tf-correct-block" class="hidden p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200">
-            <div class="font-bold text-emerald-950 text-[18px] mb-2.5">
-              Bấm vào từng ý để chuyển đổi Đúng / Sai:
+          <!-- Danh sách các ý Đúng / Sai linh hoạt (4 ý THPTQG hoặc 5+ ý Listening Tiếng Anh) -->
+          <div id="form-tf-correct-block" class="hidden p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-emerald-950 text-[18px]">
+                ✅ Các nhận định Đúng / Sai (hỗ trợ 1–10 ý: 4 ý THPTQG hoặc 5 ý Listening Tiếng Anh):
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-tf-add-row" type="button" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[16px] cursor-pointer">➕ Thêm ý</button>
+                <button id="btn-tf-preset-5" type="button" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-[16px] cursor-pointer">🎧 Mẫu 5 ý Tiếng Anh</button>
+              </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button type="button" data-tf-idx="0" class="tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 font-bold text-[18px] cursor-pointer">Ý a): Đúng</button>
-              <button type="button" data-tf-idx="1" class="tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 font-bold text-[18px] cursor-pointer">Ý b): Đúng</button>
-              <button type="button" data-tf-idx="2" class="tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 font-bold text-[18px] cursor-pointer">Ý c): Đúng</button>
-              <button type="button" data-tf-idx="3" class="tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 font-bold text-[18px] cursor-pointer">Ý d): Đúng</button>
-            </div>
+            <div id="form-tf-rows-container" class="space-y-2.5"></div>
           </div>
 
-          <!-- Ô nhập đáp số (Phần III: Trả lời ngắn) -->
+          <!-- Ô nhập đáp án (Phần III: Trả lời ngắn / Viết lại câu Tiếng Anh) -->
           <div id="form-short-answer-block" class="hidden p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-300">
             <label for="input-short-answer" class="block font-bold text-amber-950 text-[18px] mb-1.5">
-              ✍️ Đáp số chính xác <span class="text-rose-600">*</span>
-              <span class="font-normal text-[16px] text-amber-800">(tự nhận cả dấu phẩy và dấu chấm; nhiều đáp án cách nhau bởi dấu |)</span>
+              ✍️ Đáp số / Câu viết lại chính xác <span class="text-rose-600">*</span>
+              <span class="font-normal text-[16px] text-amber-800">(tự chuẩn hóa chữ hoa/thường, viết tắt Tiếng Anh &amp; dấu phẩy/chấm; nhiều đáp án đúng cách nhau bởi dấu |)</span>
             </label>
-            <input id="input-short-answer" type="text" placeholder="Ví dụ: 4 hoặc 106 hoặc -2,5" class="w-full p-3 rounded-xl border-2 border-amber-300 focus:border-pink-500 focus:outline-none bg-white text-[18px] font-bold" />
+            <input id="input-short-answer" type="text" placeholder="Ví dụ: 4 | hoặc: Parents and children should spend quality time together." class="w-full p-3 rounded-xl border-2 border-amber-300 focus:border-pink-500 focus:outline-none bg-white text-[18px] font-bold" />
           </div>
 
-          <!-- Ghi chú (Phần IV: Tự luận) -->
-          <div id="form-essay-note-block" class="hidden p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-950 text-[17px]">
-            📄 <strong>Câu tự luận:</strong> Nhập đề bài ở trên và nhập <strong>lời giải chi tiết</strong> vào ô Giải thích ngay bên dưới. Khi làm bài, bạn có thể bấm xem lời giải và tự đánh dấu Đã nắm vững / Cần ôn lại.
+          <!-- Ghi chú & Mục tiêu số từ (Phần IV: Tự luận / Viết đoạn văn Tiếng Anh) -->
+          <div id="form-essay-note-block" class="hidden p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-950 text-[17px] space-y-2.5">
+            <div>
+              📄 <strong>Câu tự luận / Viết đoạn văn:</strong> Nhập đề bài ở trên và nhập <strong>bài mẫu / lời giải chi tiết</strong> vào ô Giải thích ngay bên dưới. Bài viết của bạn trong khung làm bài sẽ được giữ nguyên khi bấm xem bài mẫu.
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label for="input-word-target" class="font-bold text-sky-950 text-[17px]">🎯 Mục tiêu số từ (để trống nếu không giới hạn, vd: 120 cho Paragraph Writing):</label>
+              <input id="input-word-target" type="number" min="0" max="2000" placeholder="120" class="w-28 px-3 py-1.5 rounded-xl border-2 border-sky-300 bg-white text-sky-950 font-bold text-[17px]" />
+            </div>
           </div>
           <!-- Giải thích -->
           <div>
@@ -1656,9 +1713,16 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       return 'mcq';
     }
 
-    function normalizeTfAnswers(arr) {
+    function normalizeTfAnswers(arr, targetLen) {
       const base = Array.isArray(arr) ? arr : [];
-      return [0, 1, 2, 3].map((i) => Boolean(base[i]));
+      const len = Number.isInteger(targetLen) && targetLen > 0
+        ? targetLen
+        : (base.length > 0 ? base.length : 4);
+      const out = [];
+      for (let i = 0; i < len; i++) {
+        out.push(Boolean(base[i]));
+      }
+      return out;
     }
 
     function cloneQuestions(list) {
@@ -1667,23 +1731,31 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         .filter((q) => {
           if (!q || typeof q.question !== 'string' || !q.question.trim()) return false;
           const qType = normalizeQuestionType(q.type);
-          if (qType === 'mcq' || qType === 'tf') {
+          if (qType === 'mcq') {
             return Array.isArray(q.options) && q.options.length === 4;
+          }
+          if (qType === 'tf') {
+            return Array.isArray(q.options) && q.options.length >= 1 && q.options.length <= 10;
           }
           return true;
         })
         .map((q, idx) => {
           const qType = normalizeQuestionType(q.type);
+          const opts = Array.isArray(q.options) ? q.options.map((opt) => String(opt || '')) : [];
           return {
             id: q.id ? String(q.id) : generateId(),
             type: qType,
             subject: normalizeSubjectName(q.subject),
             chapter: String(q.chapter || '').trim(),
             lesson: normalizeLessonName(q.lesson),
+            passage: String(q.passage || ''),
+            audio: String(q.audio || '').trim(),
+            transcript: String(q.transcript || ''),
+            wordTarget: Number(q.wordTarget) > 0 ? Number(q.wordTarget) : 0,
             question: String(q.question),
-            options: Array.isArray(q.options) ? q.options.map((opt) => String(opt || '')) : [],
+            options: opts,
             correct: Number.isInteger(Number(q.correct)) && Number(q.correct) >= 0 && Number(q.correct) <= 3 ? Number(q.correct) : 0,
-            tfAnswers: normalizeTfAnswers(q.tfAnswers),
+            tfAnswers: normalizeTfAnswers(q.tfAnswers, qType === 'tf' ? opts.length : 4),
             shortAnswer: String(q.shortAnswer || '').trim(),
             explanation: String(q.explanation || ''),
             image: String(q.image || ''),
@@ -1727,23 +1799,70 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
     }
 
+    function normalizeEnglishSentence(s) {
+      let str = String(s || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[’‘`]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([,.;:!?])/g, '$1')
+        .replace(/[.!?]+$/g, '')
+        .trim();
+
+      const contractions = [
+        [/\bmustn't\b/g, 'must not'],
+        [/\bdidn't\b/g, 'did not'],
+        [/\bdon't\b/g, 'do not'],
+        [/\bdoesn't\b/g, 'does not'],
+        [/\bhaven't\b/g, 'have not'],
+        [/\bhasn't\b/g, 'has not'],
+        [/\bhadn't\b/g, 'had not'],
+        [/\bshouldn't\b/g, 'should not'],
+        [/\bwon't\b/g, 'will not'],
+        [/\bcan't\b/g, 'cannot'],
+        [/\bcouldn't\b/g, 'could not'],
+        [/\bwouldn't\b/g, 'would not'],
+        [/\bisn't\b/g, 'is not'],
+        [/\baren't\b/g, 'are not'],
+        [/\bwasn't\b/g, 'was not'],
+        [/\bweren't\b/g, 'were not'],
+        [/\bi'm\b/g, 'i am'],
+        [/\byou're\b/g, 'you are'],
+        [/\bwe're\b/g, 'we are'],
+        [/\bthey're\b/g, 'they are'],
+        [/\bi've\b/g, 'i have'],
+        [/\byou've\b/g, 'you have'],
+        [/\bwe've\b/g, 'we have'],
+        [/\bthey've\b/g, 'they have']
+      ];
+      contractions.forEach(([pattern, rep]) => { str = str.replace(pattern, rep); });
+      return str.replace(/\s+/g, ' ').trim();
+    }
+
     function isShortAnswerMatch(userVal, expectedVal) {
-      const uNorm = normalizeShortAnswerStr(userVal);
-      if (!uNorm) return false;
-      const accepted = String(expectedVal || '').split('|').map(normalizeShortAnswerStr).filter(Boolean);
-      return accepted.some((acc) => {
-        if (uNorm === acc) return true;
-        const uNum = Number(uNorm);
-        const aNum = Number(acc);
-        return !Number.isNaN(uNum) && !Number.isNaN(aNum) && Math.abs(uNum - aNum) < 1e-6;
+      const rawUser = String(userVal || '').trim();
+      if (!rawUser) return false;
+      const acceptedList = String(expectedVal || '').split('|').map((x) => x.trim()).filter(Boolean);
+      const uMath = normalizeShortAnswerStr(rawUser);
+      const uEng = normalizeEnglishSentence(rawUser);
+      return acceptedList.some((acc) => {
+        const aMath = normalizeShortAnswerStr(acc);
+        const uNum = Number(uMath);
+        const aNum = Number(aMath);
+        if (uMath !== '' && aMath !== '' && !Number.isNaN(uNum) && !Number.isNaN(aNum)) {
+          return Math.abs(uNum - aNum) < 1e-6;
+        }
+        return uEng === normalizeEnglishSentence(acc);
       });
     }
 
     function getTfCorrectCount(q, ansArr) {
       if (!Array.isArray(ansArr)) return 0;
-      const expected = normalizeTfAnswers(q.tfAnswers);
+      const totalItems = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 4;
+      const expected = normalizeTfAnswers(q.tfAnswers, totalItems);
       let c = 0;
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < totalItems; i++) {
         if (Boolean(ansArr[i]) === expected[i]) c++;
       }
       return c;
@@ -1754,9 +1873,13 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       const t = normalizeQuestionType(q.type);
       if (t === 'mcq') return ans === q.correct ? 1 : 0;
       if (t === 'tf') {
+        const totalItems = Array.isArray(q.options) && q.options.length > 0 ? q.options.length : 4;
         const right = getTfCorrectCount(q, ans);
-        const table = [0, 0.1, 0.25, 0.5, 1];
-        return table[right] || 0;
+        if (totalItems === 4) {
+          const table = [0, 0.1, 0.25, 0.5, 1];
+          return table[right] || 0;
+        }
+        return totalItems > 0 ? right / totalItems : 0;
       }
       if (t === 'short') return isShortAnswerMatch(ans, q.shortAnswer) ? 1 : 0;
       if (t === 'essay') return ans === 'correct' ? 1 : 0;
@@ -1799,10 +1922,19 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       userAnswers: {},
       tfDrafts: {},
       essayRevealed: {},
+      essayDrafts: {},
+      transcriptShown: {},
+      passageCollapsed: {},
       reviewWrongMode: false,
       selectedTypeInForm: 'mcq',
       selectedCorrectInForm: 0,
       selectedTfInForm: [true, true, true, true],
+      formTfItems: [
+        { text: '', isTrue: true },
+        { text: '', isTrue: true },
+        { text: '', isTrue: true },
+        { text: '', isTrue: true }
+      ],
       currentFormImage: '',
       searchQuery: '',
       bankPage: 1,
@@ -2739,6 +2871,43 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         .replace(/'/g, '&#39;');
     }
 
+    function formatRichTextHtml(raw) {
+      return escapeHtml(raw)
+        .replace(/&lt;(\/?)(u|b|strong|i|em|mark|sup|sub)&gt;/gi, '<$1$2>')
+        .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+    }
+
+    function countEnglishWords(text) {
+      const cleaned = String(text || '').trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function stopSpeechSynthesisSafe() {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function speakEnglishTranscript(text, rate) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        showToast('Trình duyệt hiện tại không hỗ trợ đọc giọng nói tự động.', 'warning');
+        return;
+      }
+      const cleanText = String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+      stopSpeechSynthesisSafe();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'en-US';
+      utter.rate = Number(rate) || 0.9;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enVoice = voices.find((v) => /^en-(GB|US)/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
     function formatExplanationHtml(raw) {
       const str = String(raw || '');
       const imgRegex = /<img\b[^>]*\bsrc=(["'])(data:image\/[^"']+|https?:\/\/[^"']+)\1[^>]*>/gi;
@@ -2747,7 +2916,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       let match;
       while ((match = imgRegex.exec(str)) !== null) {
         if (match.index > lastIndex) {
-          html += escapeHtml(str.slice(lastIndex, match.index).replace(/\n+$/, ''));
+          html += formatRichTextHtml(str.slice(lastIndex, match.index).replace(/\n+$/, ''));
         }
         const safeSrc = escapeHtml(match[2]);
         html +=
@@ -2760,7 +2929,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         lastIndex = imgRegex.lastIndex;
       }
       if (lastIndex < str.length) {
-        html += escapeHtml(str.slice(lastIndex));
+        html += formatRichTextHtml(str.slice(lastIndex));
       }
       return html;
     }
@@ -2891,8 +3060,8 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         searchText.set(
           q.id,
           stripAccentsLower(
-            sub + ' ' + chap + ' ' + les + ' ' + q.question + ' ' +
-            optsJoined + ' ' + (q.shortAnswer || '') + ' ' + (q.explanation || '')
+            sub + ' ' + chap + ' ' + les + ' ' + (q.passage || '') + ' ' + (q.transcript || '') + ' ' +
+            q.question + ' ' + optsJoined + ' ' + (q.shortAnswer || '') + ' ' + (q.explanation || '')
           )
         );
       }
@@ -3549,15 +3718,21 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function buildFirestorePayload(qObj) {
+      const qType = normalizeQuestionType(qObj.type);
+      const opts = Array.isArray(qObj.options) ? qObj.options : [];
       return {
-        type: normalizeQuestionType(qObj.type),
+        type: qType,
         subject: normalizeSubjectName(qObj.subject),
         chapter: getLessonChapter(qObj.subject, qObj.lesson),
         lesson: normalizeLessonName(qObj.lesson),
+        passage: String(qObj.passage || ''),
+        audio: String(qObj.audio || '').trim(),
+        transcript: String(qObj.transcript || ''),
+        wordTarget: Number(qObj.wordTarget) > 0 ? Number(qObj.wordTarget) : 0,
         question: qObj.question,
-        options: Array.isArray(qObj.options) ? qObj.options : [],
+        options: opts,
         correct: qObj.correct || 0,
-        tfAnswers: normalizeTfAnswers(qObj.tfAnswers),
+        tfAnswers: normalizeTfAnswers(qObj.tfAnswers, qType === 'tf' ? opts.length : 4),
         shortAnswer: String(qObj.shortAnswer || '').trim(),
         explanation: qObj.explanation || '',
         image: qObj.image || '',
@@ -3700,20 +3875,30 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             const loaded = [];
             snapshot.forEach((docSnap) => {
               const d = docSnap.data();
-              if (d && d.question && Array.isArray(d.options) && d.options.length === 4) {
-                loaded.push({
-                  id: docSnap.id,
-                  subject: normalizeSubjectName(d.subject),
-                  chapter: String(d.chapter || '').trim(),
-                  lesson: normalizeLessonName(d.lesson),
-                  question: String(d.question),
-                  options: d.options.map((x) => String(x)),
-                  correct: Number(d.correct) || 0,
-                  explanation: String(d.explanation || ''),
-                  image: String(d.image || ''),
-                  createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0
-                });
-              }
+              if (!d || !d.question) return;
+              const qType = normalizeQuestionType(d.type);
+              const opts = Array.isArray(d.options) ? d.options.map((x) => String(x)) : [];
+              if (qType === 'mcq' && opts.length !== 4) return;
+              if (qType === 'tf' && (opts.length < 1 || opts.length > 10)) return;
+              loaded.push({
+                id: docSnap.id,
+                type: qType,
+                subject: normalizeSubjectName(d.subject),
+                chapter: String(d.chapter || '').trim(),
+                lesson: normalizeLessonName(d.lesson),
+                passage: String(d.passage || ''),
+                audio: String(d.audio || '').trim(),
+                transcript: String(d.transcript || ''),
+                wordTarget: Number(d.wordTarget) > 0 ? Number(d.wordTarget) : 0,
+                question: String(d.question),
+                options: opts,
+                correct: Number(d.correct) || 0,
+                tfAnswers: normalizeTfAnswers(d.tfAnswers, qType === 'tf' ? opts.length : 4),
+                shortAnswer: String(d.shortAnswer || '').trim(),
+                explanation: String(d.explanation || ''),
+                image: String(d.image || ''),
+                createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0
+              });
             });
 
             if (!state.hasCheckedInitialSeed) {
@@ -3855,6 +4040,9 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
       delete state.userAnswers[id];
       delete state.tfDrafts[id];
       delete state.essayRevealed[id];
+      delete state.essayDrafts[id];
+      delete state.transcriptShown[id];
+      delete state.passageCollapsed[id];
       rebuildIndexes();
       syncQuizOrderWithQuestions();
       renderAll();
@@ -3892,6 +4080,9 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         delete state.userAnswers[delId];
         delete state.tfDrafts[delId];
         delete state.essayRevealed[delId];
+        delete state.essayDrafts[delId];
+        delete state.transcriptShown[delId];
+        delete state.passageCollapsed[delId];
       }
       state.reviewWrongMode = false;
       rebuildIndexes();
@@ -4083,6 +4274,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function selectQuizSubject(subjectName) {
+      stopSpeechSynthesisSafe();
       state.selectedQuizSubject = subjectName || 'ALL';
       state.selectedQuizChapter = 'ALL';
       state.selectedQuizLesson = 'ALL';
@@ -4093,6 +4285,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function selectQuizChapter(chapterName) {
+      stopSpeechSynthesisSafe();
       state.selectedQuizChapter = chapterName || 'ALL';
       state.selectedQuizLesson = 'ALL';
       state.reviewWrongMode = false;
@@ -4102,6 +4295,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
     }
 
     function selectQuizLesson(lessonName) {
+      stopSpeechSynthesisSafe();
       state.selectedQuizLesson = lessonName;
       state.reviewWrongMode = false;
       state.quizOrder = getQuizPoolQuestions().map((q) => q.id);
@@ -4111,6 +4305,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
     function goToQuestion(index) {
       if (index < 0 || index >= state.quizOrder.length) return;
+      stopSpeechSynthesisSafe();
       state.currentIndex = index;
       state.navBlockOverride = null;
       renderQuizSection();
@@ -4131,10 +4326,12 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         return;
       }
       state.reviewWrongMode = false;
+      stopSpeechSynthesisSafe();
       pool.forEach((q) => {
         delete state.userAnswers[q.id];
         delete state.tfDrafts[q.id];
         delete state.essayRevealed[q.id];
+        delete state.essayDrafts[q.id];
       });
       const poolIds = pool.map((q) => q.id);
       state.quizOrder = shouldShuffle ? shuffleArray(poolIds) : poolIds;
@@ -4726,7 +4923,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             '<button type="button" data-option-index="' + idx + '" ' + (hasAnswered ? 'disabled' : '') +
             ' class="' + cardClass + ' w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 ' + (hasAnswered ? 'cursor-default' : 'cursor-pointer') + '">' +
             '<span class="option-badge badge-' + label + ' w-10 h-10 rounded-full flex items-center justify-center font-bold text-[18px] shrink-0 shadow-sm">' + label + '</span>' +
-            '<span class="text-[18px] font-semibold leading-snug break-words">' + escapeHtml(optText) + '</span>' +
+            '<span class="text-[18px] font-semibold leading-snug break-words">' + formatRichTextHtml(optText) + '</span>' +
             statusIcon +
             '</button>'
           );
@@ -4739,20 +4936,29 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           const boxClass = isRight ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950';
           const headingHtml = isRight
             ? '<div class="font-bold text-emerald-800 text-[19px]">🎉 Chính xác! Bạn đã chọn đúng đáp án.</div>'
-            : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Đáp án chính xác là <span class="underline">' + correctLetter + '. ' + escapeHtml(correctText) + '</span></div>';
+            : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Đáp án chính xác là <span class="underline">' + correctLetter + '. ' + formatRichTextHtml(correctText) + '</span></div>';
           const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích:</strong> ' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + headingHtml + explainTextHtml + '</div>';
         }
       } else if (qType === 'tf') {
-        const tfLetters = ['a', 'b', 'c', 'd'];
-        const draft = hasAnswered ? userAns : (state.tfDrafts[currentQ.id] || [null, null, null, null]);
-        const expected = normalizeTfAnswers(currentQ.tfAnswers);
+        const itemCount = currentQ.options.length;
+        const tfLabels = itemCount === 4
+          ? ['a)', 'b)', 'c)', 'd)']
+          : currentQ.options.map((_, i) => (i + 1) + '.');
+        const draft = hasAnswered
+          ? userAns
+          : (Array.isArray(state.tfDrafts[currentQ.id]) && state.tfDrafts[currentQ.id].length === itemCount
+            ? state.tfDrafts[currentQ.id]
+            : Array(itemCount).fill(null));
+        const expected = normalizeTfAnswers(currentQ.tfAnswers, itemCount);
         const rightItems = hasAnswered ? getTfCorrectCount(currentQ, userAns) : 0;
-        const ptsText = hasAnswered ? [0, 0.1, 0.25, 0.5, 1][rightItems].toFixed(2).replace(/\.00$/, '') : '';
+        const scoreVal = hasAnswered ? getQuestionScoreRatio(currentQ, userAns) : 0;
+        const ptsText = hasAnswered ? scoreVal.toFixed(2).replace(/\.00$/, '') : '';
+        const isAllRight = rightItems === itemCount;
 
         statusBadgeHtml = hasAnswered
-          ? '<span class="px-4 py-1 rounded-full ' + (rightItems === 4 ? 'bg-green-100 border-2 border-green-500 text-green-800' : 'bg-amber-100 border-2 border-amber-500 text-amber-950') + ' font-bold text-[17px]">Đúng ' + rightItems + '/4 ý (+' + ptsText + 'đ)</span>'
-          : '<span class="px-4 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold text-[17px]">Chọn Đúng hoặc Sai cho cả 4 ý</span>';
+          ? '<span class="px-4 py-1 rounded-full ' + (isAllRight ? 'bg-green-100 border-2 border-green-500 text-green-800' : 'bg-amber-100 border-2 border-amber-500 text-amber-950') + ' font-bold text-[17px]">Đúng ' + rightItems + '/' + itemCount + ' ý (+' + ptsText + 'đ)</span>'
+          : '<span class="px-4 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold text-[17px]">Chọn Đúng (T) hoặc Sai (F) cho cả ' + itemCount + ' ý</span>';
 
         const rowsHtml = currentQ.options.map((stmt, idx) => {
           const chosen = draft[idx];
@@ -4763,7 +4969,7 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
             const ok = Boolean(chosen) === exp;
             rowClass = ok ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400';
             rightNote = '<div class="mt-1.5 text-[16px] font-bold ' + (ok ? 'text-emerald-800' : 'text-rose-800') + '">' +
-              (ok ? '✓ Chính xác' : '✗ Đáp án đúng: ' + (exp ? 'Đúng' : 'Sai')) + '</div>';
+              (ok ? '✓ Chính xác' : '✗ Đáp án đúng: ' + (exp ? 'Đúng (T)' : 'Sai (F)')) + '</div>';
           }
           const btnTrueCls = chosen === true
             ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
@@ -4774,10 +4980,10 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
           return (
             '<div class="p-4 rounded-2xl border-2 ' + rowClass + ' flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-              '<div class="flex-1 text-[18px] leading-snug break-words"><strong class="text-purple-900 mr-1.5">' + tfLetters[idx] + ')</strong>' + escapeHtml(stmt) + rightNote + '</div>' +
+              '<div class="flex-1 text-[18px] leading-snug break-words"><strong class="text-purple-900 mr-1.5">' + tfLabels[idx] + '</strong>' + formatRichTextHtml(stmt) + rightNote + '</div>' +
               '<div class="flex items-center gap-2 shrink-0">' +
-                '<button type="button" data-tf-row="' + idx + '" data-tf-val="true" ' + (hasAnswered ? 'disabled' : '') + ' class="btn-vibrant px-4 py-2 rounded-xl border-2 font-bold text-[17px] cursor-pointer ' + btnTrueCls + '">Đúng</button>' +
-                '<button type="button" data-tf-row="' + idx + '" data-tf-val="false" ' + (hasAnswered ? 'disabled' : '') + ' class="btn-vibrant px-4 py-2 rounded-xl border-2 font-bold text-[17px] cursor-pointer ' + btnFalseCls + '">Sai</button>' +
+                '<button type="button" data-tf-row="' + idx + '" data-tf-val="true" ' + (hasAnswered ? 'disabled' : '') + ' class="btn-vibrant px-4 py-2 rounded-xl border-2 font-bold text-[17px] cursor-pointer ' + btnTrueCls + '">Đúng (T)</button>' +
+                '<button type="button" data-tf-row="' + idx + '" data-tf-val="false" ' + (hasAnswered ? 'disabled' : '') + ' class="btn-vibrant px-4 py-2 rounded-xl border-2 font-bold text-[17px] cursor-pointer ' + btnFalseCls + '">Sai (F)</button>' +
               '</div>' +
             '</div>'
           );
@@ -4785,28 +4991,34 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
 
         bodyInteractiveHtml = '<div class="space-y-3">' + rowsHtml + '</div>' +
           (!hasAnswered
-            ? '<div class="mt-4"><button id="btn-check-tf" type="button" class="btn-vibrant px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-[18px] shadow-md cursor-pointer">✓ Kiểm tra 4 ý Đúng / Sai</button></div>'
+            ? '<div class="mt-4"><button id="btn-check-tf" type="button" class="btn-vibrant px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-[18px] shadow-md cursor-pointer">✓ Kiểm tra ' + itemCount + ' ý Đúng / Sai</button></div>'
             : '');
 
         if (hasAnswered) {
-          const boxClass = rightItems === 4 ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950';
-          const summaryLine = '<div class="font-bold text-[19px]">' + (rightItems === 4 ? '🎉 Xuất sắc! Bạn đúng trọn vẹn 4/4 ý (+1đ).' : '📌 Bạn đúng ' + rightItems + '/4 ý (đạt ' + ptsText + ' điểm theo thang THPTQG).') + '</div>';
+          const boxClass = isAllRight ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950';
+          const summaryLine = '<div class="font-bold text-[19px]">' +
+            (isAllRight
+              ? '🎉 Xuất sắc! Bạn đúng trọn vẹn ' + itemCount + '/' + itemCount + ' ý (+1đ).'
+              : '📌 Bạn đúng ' + rightItems + '/' + itemCount + ' ý (đạt ' + ptsText + ' điểm).') +
+            '</div>';
           const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Giải thích chi tiết:</strong>\n' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + summaryLine + explainTextHtml + '</div>';
         }
       } else if (qType === 'short') {
-        const displayExpected = String(currentQ.shortAnswer || '').split('|').join(' (hoặc ');
-        const formattedExpected = String(currentQ.shortAnswer || '').includes('|') ? displayExpected + ')' : displayExpected;
+        const expectedParts = String(currentQ.shortAnswer || '').split('|').map((x) => x.trim()).filter(Boolean);
+        const formattedExpected = expectedParts.length > 1
+          ? expectedParts[0] + ' (hoặc: ' + expectedParts.slice(1).join(' / ') + ')'
+          : (expectedParts[0] || '');
 
         statusBadgeHtml = hasAnswered
           ? (isRight
             ? '<span class="px-4 py-1 rounded-full bg-green-100 border-2 border-green-500 text-green-800 font-bold text-[17px]">✓ Chính xác!</span>'
-            : '<span class="px-4 py-1 rounded-full bg-red-100 border-2 border-red-500 text-red-800 font-bold text-[17px]">✗ Chưa đúng — Đáp số: ' + escapeHtml(formattedExpected) + '</span>')
-          : '<span class="px-4 py-1 rounded-full bg-amber-100 border border-amber-400 text-amber-950 font-bold text-[17px]">Nhập đáp số rồi bấm Kiểm tra</span>';
+            : '<span class="px-4 py-1 rounded-full bg-red-100 border-2 border-red-500 text-red-800 font-bold text-[17px]">✗ Chưa đúng — Xem đáp án chuẩn bên dưới</span>')
+          : '<span class="px-4 py-1 rounded-full bg-amber-100 border border-amber-400 text-amber-950 font-bold text-[17px]">Nhập câu trả lời rồi bấm Kiểm tra</span>';
 
         bodyInteractiveHtml =
           '<div class="p-4 rounded-2xl bg-amber-50/70 border-2 border-amber-200 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">' +
-            '<input id="quiz-short-input" type="text" ' + (hasAnswered ? 'disabled' : '') + ' value="' + escapeHtml(hasAnswered ? userAns : '') + '" placeholder="Nhập đáp số của bạn (vd: 4 hoặc 106)..." class="flex-1 px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-pink-500 focus:outline-none bg-white font-bold text-[19px]" />' +
+            '<input id="quiz-short-input" type="text" ' + (hasAnswered ? 'disabled' : '') + ' value="' + escapeHtml(hasAnswered ? userAns : '') + '" placeholder="Nhập câu viết lại Tiếng Anh hoặc đáp số của bạn..." class="flex-1 px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-pink-500 focus:outline-none bg-white font-bold text-[19px]" />' +
             (!hasAnswered
               ? '<button id="btn-check-short" type="button" class="btn-vibrant px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer shrink-0">✓ Kiểm tra đáp án</button>'
               : '') +
@@ -4815,24 +5027,33 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
         if (hasAnswered) {
           const boxClass = isRight ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950';
           const headingHtml = isRight
-            ? '<div class="font-bold text-emerald-800 text-[19px]">🎉 Chính xác! Đáp số của bạn hoàn toàn đúng.</div>'
-            : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Bạn nhập "' + escapeHtml(userAns) + '", đáp số đúng là <span class="underline">' + escapeHtml(formattedExpected) + '</span></div>';
+            ? '<div class="font-bold text-emerald-800 text-[19px]">🎉 Chính xác! Câu trả lời của bạn hoàn toàn đúng.</div>'
+            : '<div class="font-bold text-rose-800 text-[19px]">❌ Chưa đúng! Bạn nhập: "' + escapeHtml(userAns) + '"<div class="mt-1">👉 Đáp án đúng: <span class="underline text-emerald-900">' + escapeHtml(formattedExpected) + '</span></div></div>';
           const explainTextHtml = currentQ.explanation ? '<div class="mt-2 pt-2 border-t border-black/10 text-[18px] whitespace-pre-line"><strong>💡 Hướng dẫn giải:</strong>\n' + formatExplanationHtml(currentQ.explanation) + '</div>' : '';
           feedbackHtml = '<div class="mt-5 p-4 rounded-2xl border-2 ' + boxClass + ' animate-fade-up">' + headingHtml + explainTextHtml + '</div>';
         }
       } else {
         const revealed = Boolean(state.essayRevealed[currentQ.id] || hasAnswered);
+        const savedDraft = state.essayDrafts[currentQ.id] || '';
+        const targetWords = Number(currentQ.wordTarget) > 0 ? Number(currentQ.wordTarget) : 0;
+        const curWords = countEnglishWords(savedDraft);
         statusBadgeHtml = hasAnswered
           ? (isRight
             ? '<span class="px-4 py-1 rounded-full bg-green-100 border-2 border-green-500 text-green-800 font-bold text-[17px]">✓ Đã nắm vững</span>'
             : '<span class="px-4 py-1 rounded-full bg-red-100 border-2 border-red-500 text-red-800 font-bold text-[17px]">📌 Đánh dấu cần ôn lại</span>')
-          : '<span class="px-4 py-1 rounded-full bg-indigo-100 border border-indigo-400 text-indigo-900 font-bold text-[17px]">Câu tự luận — Tự giải &amp; đối chiếu</span>';
+          : '<span class="px-4 py-1 rounded-full bg-indigo-100 border border-indigo-400 text-indigo-900 font-bold text-[17px]">Tự luận / Viết đoạn văn — Tự làm &amp; đối chiếu</span>';
 
         bodyInteractiveHtml =
           '<div class="space-y-3">' +
-            '<textarea id="quiz-essay-note" rows="3" placeholder="Nháp nhanh hướng giải hoặc kết quả của bạn tại đây (không bắt buộc)..." class="w-full p-3.5 rounded-2xl border-2 border-indigo-200 focus:border-purple-500 focus:outline-none bg-white text-[18px]"></textarea>' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 text-[16px] font-bold text-indigo-900">' +
+              '<span>✍️ Bài làm / Đoạn văn của bạn (tự động giữ nguyên khi xem bài mẫu):</span>' +
+              '<span id="essay-word-counter" class="px-3 py-0.5 rounded-full bg-indigo-100 border border-indigo-300">' +
+                curWords + (targetWords ? ' / ~' + targetWords + ' từ' : ' từ') +
+              '</span>' +
+            '</div>' +
+            '<textarea id="quiz-essay-note" rows="' + (targetWords ? '6' : '4') + '" placeholder="Nhập đoạn văn hoặc hướng giải của bạn tại đây..." class="w-full p-3.5 rounded-2xl border-2 border-indigo-200 focus:border-purple-500 focus:outline-none bg-white text-[18px]">' + escapeHtml(savedDraft) + '</textarea>' +
             (!revealed
-              ? '<button id="btn-reveal-essay" type="button" class="btn-vibrant px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer">👁️ Xem lời giải chi tiết</button>'
+              ? '<button id="btn-reveal-essay" type="button" class="btn-vibrant px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-[18px] shadow-md cursor-pointer">👁️ Xem bài mẫu &amp; lời giải chi tiết</button>'
               : '') +
           '</div>';
 
@@ -4840,17 +5061,60 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           const solText = currentQ.explanation || 'Chưa có lời giải chi tiết cho câu này.';
           feedbackHtml =
             '<div class="mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-indigo-50/90 border-indigo-300 text-indigo-950 animate-fade-up">' +
-              '<div class="font-bold text-indigo-900 text-[19px] mb-2">📘 Lời giải chi tiết:</div>' +
+              '<div class="font-bold text-indigo-900 text-[19px] mb-2">📘 Bài mẫu / Lời giải chi tiết:</div>' +
               '<div class="text-[18px] leading-relaxed whitespace-pre-line">' + formatExplanationHtml(solText) + '</div>' +
               (!hasAnswered
                 ? '<div class="mt-4 pt-3 border-t border-indigo-200 flex flex-wrap gap-3">' +
-                    '<button id="btn-essay-right" type="button" class="btn-vibrant px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-[17px] shadow-sm cursor-pointer">✓ Đã làm đúng / Nắm vững</button>' +
+                    '<button id="btn-essay-right" type="button" class="btn-vibrant px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-[17px] shadow-sm cursor-pointer">✓ Đã làm tốt / Nắm vững</button>' +
                     '<button id="btn-essay-wrong" type="button" class="btn-vibrant px-5 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-[17px] shadow-sm cursor-pointer">✗ Chưa làm được / Cần ôn lại</button>' +
                   '</div>'
                 : '') +
             '</div>';
         }
       }
+
+      const hasAudioOrTranscript = Boolean(currentQ.audio || currentQ.transcript);
+      const isTranscriptOpen = Boolean(state.transcriptShown[currentQ.id]);
+      const listeningBoxHtml = hasAudioOrTranscript
+        ? '<div class="mb-5 p-4 rounded-2xl bg-gradient-to-r from-sky-50 via-indigo-50 to-purple-50 border-2 border-sky-300 space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="font-bold text-indigo-950 text-[18px]">🎧 Phần Nghe (Listening)</span>' +
+              (currentQ.transcript
+                ? '<div class="flex flex-wrap items-center gap-2">' +
+                    '<select id="tts-rate-select" class="px-2.5 py-1 rounded-xl border border-indigo-300 bg-white text-indigo-950 font-bold text-[16px] cursor-pointer">' +
+                      '<option value="0.75">Chậm (0.75x)</option>' +
+                      '<option value="0.9" selected>Vừa (0.9x)</option>' +
+                      '<option value="1">Chuẩn (1.0x)</option>' +
+                    '</select>' +
+                    '<button id="btn-tts-play" type="button" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-[16px] cursor-pointer">🔊 Nghe đọc (AI)</button>' +
+                    '<button id="btn-tts-stop" type="button" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-white border border-indigo-300 text-indigo-900 font-bold text-[16px] cursor-pointer">⏹ Dừng</button>' +
+                    '<button id="btn-toggle-transcript" type="button" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 font-bold text-[16px] cursor-pointer">' +
+                      (isTranscriptOpen ? '🙈 Ẩn Transcript' : '📜 Xem Transcript') +
+                    '</button>' +
+                  '</div>'
+                : '') +
+            '</div>' +
+            (currentQ.audio ? '<audio controls class="w-full"><source src="' + escapeHtml(currentQ.audio) + '" /></audio>' : '') +
+            (currentQ.transcript && isTranscriptOpen
+              ? '<div class="p-3.5 rounded-xl bg-white/95 border border-indigo-200 text-slate-800 text-[17px] leading-relaxed whitespace-pre-line">' + formatRichTextHtml(currentQ.transcript) + '</div>'
+              : '') +
+          '</div>'
+        : '';
+
+      const isPassageCollapsed = Boolean(state.passageCollapsed[currentQ.id]);
+      const passageBoxHtml = currentQ.passage
+        ? '<div class="mb-5 p-4 sm:p-5 rounded-2xl bg-amber-50/70 border-2 border-amber-300">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+              '<span class="font-bold text-amber-950 text-[18px]">📖 Ngữ liệu / Đoạn văn đọc hiểu</span>' +
+              '<button id="btn-toggle-passage" type="button" class="btn-vibrant px-3 py-1 rounded-xl bg-white border border-amber-400 text-amber-950 font-bold text-[16px] cursor-pointer">' +
+                (isPassageCollapsed ? '▼ Mở rộng bài đọc' : '▲ Thu gọn') +
+              '</button>' +
+            '</div>' +
+            (!isPassageCollapsed
+              ? '<div class="p-3.5 sm:p-4 rounded-xl bg-white border border-amber-200 text-slate-900 text-[18px] leading-relaxed whitespace-pre-line max-h-80 overflow-y-auto">' + formatRichTextHtml(currentQ.passage) + '</div>'
+              : '') +
+          '</div>'
+        : '';
 
       const questionImageHtml = currentQ.image
         ? '<div class="mb-6 flex flex-col items-center">' +
@@ -4872,17 +5136,43 @@ Hình ảnh: https://duong-dan-anh-tuy-chon.jpg (không bắt buộc)</pre>
           '</div>' +
           statusBadgeHtml +
         '</div>' +
-        '<h2 class="text-[21px] sm:text-[23px] font-bold text-purple-950 leading-relaxed mb-5 break-words whitespace-pre-line">' + escapeHtml(currentQ.question) + '</h2>' +
+        listeningBoxHtml +
+        passageBoxHtml +
+        '<h2 class="text-[21px] sm:text-[23px] font-bold text-purple-950 leading-relaxed mb-5 break-words whitespace-pre-line">' + formatRichTextHtml(currentQ.question) + '</h2>' +
         questionImageHtml +
         bodyInteractiveHtml +
         feedbackHtml;
+
+      const ttsPlayBtn = activeContent.querySelector('#btn-tts-play');
+      const ttsStopBtn = activeContent.querySelector('#btn-tts-stop');
+      const toggleTransBtn = activeContent.querySelector('#btn-toggle-transcript');
+      const togglePassBtn = activeContent.querySelector('#btn-toggle-passage');
+      if (ttsPlayBtn) {
+        ttsPlayBtn.addEventListener('click', () => {
+          const rateEl = activeContent.querySelector('#tts-rate-select');
+          speakEnglishTranscript(currentQ.transcript, rateEl ? rateEl.value : 0.9);
+        });
+      }
+      if (ttsStopBtn) ttsStopBtn.addEventListener('click', stopSpeechSynthesisSafe);
+      if (toggleTransBtn) {
+        toggleTransBtn.addEventListener('click', () => {
+          state.transcriptShown[currentQ.id] = !state.transcriptShown[currentQ.id];
+          renderQuizSection();
+        });
+      }
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener('click', () => {
+          state.passageCollapsed[currentQ.id] = !state.passageCollapsed[currentQ.id];
+          renderQuizSection();
+        });
+      }
 
       const quizImgEl = activeContent.querySelector('#quiz-question-img');
       if (quizImgEl) {
         quizImgEl.onerror = () => { quizImgEl.onerror = null; quizImgEl.src = IMAGE_FALLBACK_URL; };
         quizImgEl.addEventListener('click', () => openImageLightbox(currentQ.image));
       }
-activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
+      activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = IMAGE_FALLBACK_URL; };
         imgEl.addEventListener('click', () => openImageLightbox(imgEl.dataset.zoomSrc));
       });
@@ -4892,12 +5182,15 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           btn.addEventListener('click', () => handleSelectAnswer(currentQ.id, Number(btn.dataset.optionIndex)));
         });
       } else if (qType === 'tf') {
+        const itemCount = currentQ.options.length;
         activeContent.querySelectorAll('[data-tf-row]').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (state.userAnswers[currentQ.id] !== undefined) return;
             const rowIdx = Number(btn.dataset.tfRow);
             const val = btn.dataset.tfVal === 'true';
-            if (!state.tfDrafts[currentQ.id]) state.tfDrafts[currentQ.id] = [null, null, null, null];
+            if (!Array.isArray(state.tfDrafts[currentQ.id]) || state.tfDrafts[currentQ.id].length !== itemCount) {
+              state.tfDrafts[currentQ.id] = Array(itemCount).fill(null);
+            }
             state.tfDrafts[currentQ.id][rowIdx] = val;
             renderQuizSection();
           });
@@ -4905,9 +5198,11 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         const checkTfBtn = activeContent.querySelector('#btn-check-tf');
         if (checkTfBtn) {
           checkTfBtn.addEventListener('click', () => {
-            const d = state.tfDrafts[currentQ.id] || [null, null, null, null];
+            const d = (Array.isArray(state.tfDrafts[currentQ.id]) && state.tfDrafts[currentQ.id].length === itemCount)
+              ? state.tfDrafts[currentQ.id]
+              : Array(itemCount).fill(null);
             if (d.some((v) => v === null)) {
-              showToast('Vui lòng chọn Đúng hoặc Sai cho cả 4 ý a, b, c, d trước khi kiểm tra!', 'warning');
+              showToast('Vui lòng chọn Đúng (T) hoặc Sai (F) cho cả ' + itemCount + ' ý trước khi kiểm tra!', 'warning');
               return;
             }
             state.userAnswers[currentQ.id] = [...d];
@@ -4920,7 +5215,7 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         const submitShort = () => {
           const val = shortInput ? shortInput.value.trim() : '';
           if (!val) {
-            showToast('Vui lòng nhập đáp số trước khi bấm Kiểm tra!', 'warning');
+            showToast('Vui lòng nhập câu trả lời hoặc đáp số trước khi bấm Kiểm tra!', 'warning');
             return;
           }
           state.userAnswers[currentQ.id] = val;
@@ -4933,6 +5228,18 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           });
         }
       } else {
+        const essayTextarea = activeContent.querySelector('#quiz-essay-note');
+        const wordCounterEl = activeContent.querySelector('#essay-word-counter');
+        if (essayTextarea) {
+          essayTextarea.addEventListener('input', (ev) => {
+            state.essayDrafts[currentQ.id] = ev.target.value;
+            if (wordCounterEl) {
+              const cnt = countEnglishWords(ev.target.value);
+              const target = Number(currentQ.wordTarget) > 0 ? Number(currentQ.wordTarget) : 0;
+              wordCounterEl.textContent = cnt + (target ? ' / ~' + target + ' từ' : ' từ');
+            }
+          });
+        }
         const revealBtn = activeContent.querySelector('#btn-reveal-essay');
         if (revealBtn) {
           revealBtn.addEventListener('click', () => {
@@ -4986,6 +5293,37 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
     // =========================================================================
     // 9. QUẢN LÝ FORM & DANH SÁCH NGÂN HÀNG CÂU HỎI
     // =========================================================================
+    function renderFormTfRows() {
+      const wrap = document.getElementById('form-tf-rows-container');
+      if (!wrap) return;
+      if (!Array.isArray(state.formTfItems) || state.formTfItems.length === 0) {
+        state.formTfItems = [
+          { text: '', isTrue: true },
+          { text: '', isTrue: true },
+          { text: '', isTrue: true },
+          { text: '', isTrue: true }
+        ];
+      }
+      const len = state.formTfItems.length;
+      wrap.innerHTML = '';
+      state.formTfItems.forEach((item, idx) => {
+        const lbl = len === 4 ? ['a)', 'b)', 'c)', 'd)'][idx] : (idx + 1) + '.';
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2.5 rounded-xl bg-white border-2 border-emerald-200';
+        const toggleCls = item.isTrue
+          ? 'bg-emerald-100 border-emerald-500 text-emerald-950'
+          : 'bg-rose-100 border-rose-500 text-rose-950';
+        row.innerHTML =
+          '<span class="font-bold text-emerald-950 text-[18px] shrink-0 px-1">' + lbl + '</span>' +
+          '<input type="text" data-tf-text-idx="' + idx + '" value="' + escapeHtml(item.text || '') + '" placeholder="Nhập nội dung nhận định ' + lbl + '..." class="flex-1 p-2.5 rounded-xl border-2 border-purple-200 focus:border-emerald-500 focus:outline-none bg-white text-[18px]" />' +
+          '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" data-tf-toggle-idx="' + idx + '" class="btn-vibrant px-3.5 py-2 rounded-xl border-2 font-bold text-[16px] cursor-pointer ' + toggleCls + '">' + (item.isTrue ? '✓ Đúng (T)' : '✗ Sai (F)') + '</button>' +
+            (len > 1 ? '<button type="button" data-tf-remove-idx="' + idx + '" class="btn-vibrant px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-300 text-slate-700 font-bold text-[16px] cursor-pointer" title="Xóa ý này">✖</button>' : '') +
+          '</div>';
+        wrap.appendChild(row);
+      });
+    }
+
     function updateQuestionTypeFormUI() {
       const t = normalizeQuestionType(state.selectedTypeInForm);
       document.querySelectorAll('.qtype-pick-btn').forEach((btn) => {
@@ -4995,26 +5333,24 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           : 'qtype-pick-btn btn-vibrant p-2.5 rounded-xl border-2 border-purple-200 bg-white text-purple-900 hover:border-pink-400 font-bold text-[17px] cursor-pointer';
       });
 
-      const showOptions = (t === 'mcq' || t === 'tf');
-      document.getElementById('form-options-block').classList.toggle('hidden', !showOptions);
+      const showMcqOptions = (t === 'mcq');
+      document.getElementById('form-options-block').classList.toggle('hidden', !showMcqOptions);
       document.getElementById('form-mcq-correct-block').classList.toggle('hidden', t !== 'mcq');
       document.getElementById('form-tf-correct-block').classList.toggle('hidden', t !== 'tf');
       document.getElementById('form-short-answer-block').classList.toggle('hidden', t !== 'short');
       document.getElementById('form-essay-note-block').classList.toggle('hidden', t !== 'essay');
 
-      ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+      ['A', 'B', 'C', 'D'].forEach((letter) => {
         const inp = document.getElementById('input-opt-' + letter);
         const lbl = document.getElementById('label-opt-' + letter);
-        if (inp) inp.required = showOptions;
-        if (lbl) {
-          lbl.innerHTML = (t === 'tf' ? 'Ý ' + ['a)', 'b)', 'c)', 'd)'][idx] : 'Đáp án ' + letter) + ' <span class="text-rose-600">*</span>';
-        }
+        if (inp) inp.required = showMcqOptions;
+        if (lbl) lbl.innerHTML = 'Đáp án ' + letter + ' <span class="text-rose-600">*</span>';
       });
       const shortInp = document.getElementById('input-short-answer');
       if (shortInp) shortInp.required = (t === 'short');
 
       updateCorrectPickerUI();
-      updateTfPickerUI();
+      if (t === 'tf') renderFormTfRows();
     }
 
     function updateCorrectPickerUI() {
@@ -5026,23 +5362,21 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
       });
     }
 
-    function updateTfPickerUI() {
-      const letters = ['a)', 'b)', 'c)', 'd)'];
-      document.querySelectorAll('.tf-pick-btn').forEach((btn) => {
-        const idx = Number(btn.dataset.tfIdx);
-        const isTrue = Boolean(state.selectedTfInForm[idx]);
-        btn.textContent = 'Ý ' + letters[idx] + ': ' + (isTrue ? '✓ Đúng' : '✗ Sai');
-        btn.className = isTrue
-          ? 'tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-bold text-[18px] shadow-sm cursor-pointer'
-          : 'tf-pick-btn btn-vibrant p-3 rounded-2xl border-2 border-rose-500 bg-rose-100 text-rose-950 font-bold text-[18px] shadow-sm cursor-pointer';
-      });
-    }
-
     function resetSingleQuestionForm() {
       const currentSubjectValue = document.getElementById('input-question-subject').value.trim();
       const currentLessonValue = document.getElementById('input-question-lesson').value.trim();
       document.getElementById('editing-question-id').value = '';
       document.getElementById('input-question-text').value = '';
+      const passEl = document.getElementById('input-question-passage');
+      const audEl = document.getElementById('input-question-audio');
+      const trEl = document.getElementById('input-question-transcript');
+      const wtEl = document.getElementById('input-word-target');
+      const detailsEl = document.getElementById('form-english-extras-details');
+      if (passEl) passEl.value = '';
+      if (audEl) audEl.value = '';
+      if (trEl) trEl.value = '';
+      if (wtEl) wtEl.value = '';
+      if (detailsEl) detailsEl.open = false;
       document.getElementById('input-opt-A').value = '';
       document.getElementById('input-opt-B').value = '';
       document.getElementById('input-opt-C').value = '';
@@ -5058,6 +5392,12 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
       updateFormImagePreview('');
       state.selectedCorrectInForm = 0;
       state.selectedTfInForm = [true, true, true, true];
+      state.formTfItems = [
+        { text: '', isTrue: true },
+        { text: '', isTrue: true },
+        { text: '', isTrue: true },
+        { text: '', isTrue: true }
+      ];
       updateQuestionTypeFormUI();
 
       document.getElementById('form-heading').innerHTML = '<span>✍️</span><span>Thêm câu hỏi THPTQG mới trực tiếp</span>';
@@ -5077,6 +5417,16 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
       document.getElementById('input-question-chapter').value = chapName === DEFAULT_CHAPTER ? '' : chapName;
       document.getElementById('input-question-lesson').value = normalizeLessonName(q.lesson);
       document.getElementById('input-question-text').value = q.question;
+      const passEl = document.getElementById('input-question-passage');
+      const audEl = document.getElementById('input-question-audio');
+      const trEl = document.getElementById('input-question-transcript');
+      const wtEl = document.getElementById('input-word-target');
+      const detailsEl = document.getElementById('form-english-extras-details');
+      if (passEl) passEl.value = q.passage || '';
+      if (audEl) audEl.value = q.audio || '';
+      if (trEl) trEl.value = q.transcript || '';
+      if (wtEl) wtEl.value = q.wordTarget ? String(q.wordTarget) : '';
+      if (detailsEl) detailsEl.open = Boolean(q.passage || q.audio || q.transcript);
       document.getElementById('input-opt-A').value = (q.options && q.options[0]) || '';
       document.getElementById('input-opt-B').value = (q.options && q.options[1]) || '';
       document.getElementById('input-opt-C').value = (q.options && q.options[2]) || '';
@@ -5086,7 +5436,17 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
       document.getElementById('input-image-url').value = q.image && !q.image.startsWith('data:image/') ? q.image : '';
       updateFormImagePreview(q.image || '');
       state.selectedCorrectInForm = q.correct || 0;
-      state.selectedTfInForm = normalizeTfAnswers(q.tfAnswers);
+      if (state.selectedTypeInForm === 'tf' && Array.isArray(q.options) && q.options.length > 0) {
+        const tfAns = normalizeTfAnswers(q.tfAnswers, q.options.length);
+        state.formTfItems = q.options.map((txt, idx) => ({ text: String(txt || ''), isTrue: Boolean(tfAns[idx]) }));
+      } else {
+        state.formTfItems = [
+          { text: '', isTrue: true },
+          { text: '', isTrue: true },
+          { text: '', isTrue: true },
+          { text: '', isTrue: true }
+        ];
+      }
       updateQuestionTypeFormUI();
 
       document.getElementById('form-heading').innerHTML = '<span>✏️</span><span>Chỉnh sửa câu hỏi THPTQG</span>';
@@ -5239,24 +5599,34 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
               return (
                 '<div class="p-2.5 rounded-xl border ' + styleClass + ' flex items-center gap-2.5 text-[18px]">' +
                   '<span class="badge-' + label + ' w-7 h-7 rounded-full inline-flex items-center justify-center font-bold text-[16px] shrink-0">' + label + '</span>' +
-                  '<span class="break-words">' + escapeHtml(opt) + '</span>' +
+                  '<span class="break-words">' + formatRichTextHtml(opt) + '</span>' +
                   (isCorrect ? '<span class="ml-auto text-emerald-700 font-bold shrink-0">✓ Đúng</span>' : '') +
                 '</div>'
               );
             }).join('') + '</div>';
         } else if (qType === 'tf') {
-          const tfAns = normalizeTfAnswers(q.tfAnswers);
-          const letters = ['a)', 'b)', 'c)', 'd)'];
+          const itemCount = q.options.length;
+          const tfAns = normalizeTfAnswers(q.tfAnswers, itemCount);
+          const labels = itemCount === 4 ? ['a)', 'b)', 'c)', 'd)'] : q.options.map((_, k) => (k + 1) + '.');
           bodyPreviewHtml = '<div class="space-y-2">' +
             q.options.map((opt, idx) => (
               '<div class="p-2.5 rounded-xl border ' + (tfAns[idx] ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950') + ' flex items-center justify-between gap-2 text-[18px]">' +
-                '<span class="break-words"><strong>' + letters[idx] + '</strong> ' + escapeHtml(opt) + '</span>' +
-                '<span class="font-bold shrink-0">' + (tfAns[idx] ? '✓ Đúng' : '✗ Sai') + '</span>' +
+                '<span class="break-words"><strong>' + labels[idx] + '</strong> ' + formatRichTextHtml(opt) + '</span>' +
+                '<span class="font-bold shrink-0">' + (tfAns[idx] ? '✓ Đúng (T)' : '✗ Sai (F)') + '</span>' +
               '</div>'
             )).join('') + '</div>';
         } else if (qType === 'short') {
-          bodyPreviewHtml = '<div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-[18px]">✍️ Đáp số: ' + escapeHtml(q.shortAnswer || '(chưa nhập)') + '</div>';
+          bodyPreviewHtml = '<div class="p-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-bold text-[18px]">✍️ Đáp án: ' + escapeHtml(q.shortAnswer || '(chưa nhập)') + '</div>';
         }
+
+        const extraTagsHtml =
+          (q.audio || q.transcript ? '<span class="px-2.5 py-0.5 rounded-full bg-cyan-100 border border-cyan-300 text-cyan-900 font-bold text-[15px]">🎧 Có Nghe</span>' : '') +
+          (q.passage ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-bold text-[15px]">📖 Có bài đọc</span>' : '') +
+          (qType === 'essay' && q.wordTarget ? '<span class="px-2.5 py-0.5 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-900 font-bold text-[15px]">🎯 ~' + q.wordTarget + ' từ</span>' : '');
+
+        const bankPassageHtml = q.passage
+          ? '<details class="mb-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200"><summary class="cursor-pointer font-bold text-amber-950 text-[16px]">📖 Xem ngữ liệu / đoạn văn đọc hiểu (' + countEnglishWords(q.passage) + ' từ)</summary><div class="mt-2 text-[17px] text-slate-800 whitespace-pre-line leading-relaxed">' + formatRichTextHtml(q.passage) + '</div></details>'
+          : '';
 
         const explainHtml = q.explanation
           ? '<div class="mt-3 p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-[17px] whitespace-pre-line"><strong>💡 Giải thích / Lời giải:</strong> ' + formatExplanationHtml(q.explanation) + '</div>'
@@ -5275,14 +5645,16 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
                 '<span class="px-3 py-0.5 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-900 font-bold text-[16px]">🎓 ' + escapeHtml(normalizeSubjectName(q.subject)) + '</span>' +
                 '<span class="px-3 py-0.5 rounded-full bg-pink-100 border border-pink-300 text-pink-900 font-bold text-[16px]">📂 ' + escapeHtml(getLessonChapter(q.subject, q.lesson)) + '</span>' +
                 '<span class="px-3 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-bold text-[16px]">📖 ' + escapeHtml(normalizeLessonName(q.lesson)) + '</span>' +
+                extraTagsHtml +
               '</div>' +
-              '<h3 class="text-[19px] font-bold text-purple-950 leading-snug break-words whitespace-pre-line">' + escapeHtml(q.question) + '</h3>' +
+              '<h3 class="text-[19px] font-bold text-purple-950 leading-snug break-words whitespace-pre-line">' + formatRichTextHtml(q.question) + '</h3>' +
             '</div>' +
             '<div class="flex items-center gap-2 shrink-0 self-end sm:self-start">' +
               '<button type="button" data-edit-id="' + escapeHtml(q.id) + '" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 font-bold text-[17px] cursor-pointer">✏️ Sửa</button>' +
               '<button type="button" data-delete-id="' + escapeHtml(q.id) + '" data-display-num="' + (displayIdx + 1) + '" class="btn-vibrant px-3.5 py-1.5 rounded-xl bg-rose-100 border border-rose-400 text-rose-900 font-bold text-[17px] cursor-pointer">🗑 Xóa</button>' +
             '</div>' +
           '</div>' +
+          bankPassageHtml +
           bankImageHtml +
           bodyPreviewHtml +
           explainHtml;
@@ -5323,9 +5695,13 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
         const questionLines = [];
         const optionsMap = { A: '', B: '', C: '', D: '' };
+        const numberedTfOptions = [];
         let explicitType = '';
         let rawAnswer = '';
         let explanation = '';
+        let passage = '';
+        let audio = '';
+        let transcript = '';
         let image = '';
         let subject = fallbackSubject;
         let chapter = fallbackChapter;
@@ -5335,8 +5711,12 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         lines.forEach((line) => {
           const typeMatch = line.match(/^(?:Loại|Loai|Dạng|Dang|Type)\s*[:.-]\s*(.+)$/i);
           const optMatch = line.match(/^([A-D])\s*[.):-]\s*(.+)$/i);
+          const numOptMatch = line.match(/^(\d{1,2})\s*[.):]\s*(.+)$/);
           const ansMatch = line.match(/^(?:Đáp\s*án|Dap\s*an|Đáp\s*số|Dap\s*so|Answer|ĐA|DA)\s*[:.-]?\s*(.+)$/i);
           const expMatch = line.match(/^(?:Giải\s*thích|Giai\s*thich|Lời\s*giải|Loi\s*giai|GT)\s*[:.-]?\s*(.+)$/i);
+          const passMatch = line.match(/^(?:Đoạn\s*văn|Doan\s*van|Ngữ\s*liệu|Ngu\s*lieu|Passage)\s*[:.-]\s*(.+)$/i);
+          const audMatch = line.match(/^(?:Audio|Nghe|File\s*nghe)\s*[:.-]\s*(https?:\/\/\S+)$/i);
+          const transMatch = line.match(/^(?:Transcript|Script|Nội\s*dung\s*nghe)\s*[:.-]\s*(.+)$/i);
           const subMatch = line.match(/^(?:Môn|Mon|Subject)\s*[:.-]\s*(.+)$/i);
           const chapMatch = line.match(/^(?:Chương|Chuong|Chapter)\s*[:.-]\s*(.+)$/i);
           const lessonMatch = line.match(/^(?:Bài|Bai|Chuyên\s*đề|Chuyen\s*de|Chủ\s*đề|Chu\s*de|Lesson)\s*[:.-]\s*(.+)$/i);
@@ -5344,7 +5724,7 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
 
           if (typeMatch) {
             const tv = typeMatch[1].toLowerCase();
-            if (tv.includes('đúng') || tv.includes('sai') || tv === 'tf') explicitType = 'tf';
+            if (tv.includes('đúng') || tv.includes('sai') || tv.includes('true') || tv === 'tf') explicitType = 'tf';
             else if (tv.includes('ngắn') || tv.includes('ngan') || tv === 'short') explicitType = 'short';
             else if (tv.includes('luận') || tv.includes('luan') || tv === 'essay') explicitType = 'essay';
             else explicitType = 'mcq';
@@ -5352,6 +5732,12 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
             rawAnswer = ansMatch[1].trim();
           } else if (expMatch) {
             explanation = explanation ? explanation + '\n' + expMatch[1].trim() : expMatch[1].trim();
+          } else if (passMatch) {
+            passage = passage ? passage + '\n' + passMatch[1].trim() : passMatch[1].trim();
+          } else if (audMatch) {
+            audio = audMatch[1].trim();
+          } else if (transMatch) {
+            transcript = transcript ? transcript + '\n' + transMatch[1].trim() : transMatch[1].trim();
           } else if (subMatch) {
             subject = normalizeSubjectName(subMatch[1]);
           } else if (chapMatch) {
@@ -5363,6 +5749,9 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           } else if (optMatch) {
             seenOption = true;
             optionsMap[optMatch[1].toUpperCase()] = optMatch[2].trim();
+          } else if (numOptMatch && questionLines.length > 0 && (explicitType === 'tf' || seenOption || Number(numOptMatch[1]) === numberedTfOptions.length + 1)) {
+            seenOption = true;
+            numberedTfOptions.push(numOptMatch[2].trim());
           } else if (!seenOption) {
             questionLines.push(line.replace(/^(?:Câu|Cau)\s*\d+\s*[:.)]\s*/i, '').trim());
           }
@@ -5371,12 +5760,15 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         const questionText = questionLines.join('\n').trim();
         const options = [optionsMap.A, optionsMap.B, optionsMap.C, optionsMap.D];
         const hasFourOpts = options.every((o) => o.length > 0);
+        const tfOpts = numberedTfOptions.length >= 2 ? numberedTfOptions.slice(0, 10) : (hasFourOpts ? options : []);
         if (!questionText) return;
 
         let qType = explicitType;
         if (!qType) {
-          if (hasFourOpts) {
-            qType = /[ĐS]\s*[,\s-]+\s*[ĐS]/i.test(rawAnswer) ? 'tf' : 'mcq';
+          if (numberedTfOptions.length >= 2 && /[ĐDSFT]\s*[,\s-]+\s*[ĐDSFT]/i.test(rawAnswer)) {
+            qType = 'tf';
+          } else if (hasFourOpts) {
+            qType = /[ĐDSFT]\s*[,\s-]+\s*[ĐDSFT]/i.test(rawAnswer) ? 'tf' : 'mcq';
           } else if (rawAnswer) {
             qType = 'short';
           } else if (explanation) {
@@ -5391,19 +5783,20 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           }
         }
         const resolvedChapter = chapter ? normalizeChapterName(chapter) : getLessonChapter(subject, lesson);
+        const commonFields = { subject, chapter: resolvedChapter, lesson, passage, audio, transcript, wordTarget: 0, question: questionText, explanation, image, createdAt: baseTime + blockIdx * 10 };
 
         if (qType === 'mcq' && hasFourOpts) {
           const letter = rawAnswer.trim().toUpperCase().charAt(0);
           const idx = OPTION_LABELS.indexOf(letter);
-          results.push({ id: generateId(), type: 'mcq', subject, chapter: resolvedChapter, lesson, question: questionText, options, correct: idx >= 0 ? idx : 0, tfAnswers: [true, true, true, true], shortAnswer: '', explanation, image, createdAt: baseTime + blockIdx * 10 });
-        } else if (qType === 'tf' && hasFourOpts) {
+          results.push({ id: generateId(), type: 'mcq', ...commonFields, options, correct: idx >= 0 ? idx : 0, tfAnswers: [true, true, true, true], shortAnswer: '' });
+        } else if (qType === 'tf' && tfOpts.length >= 1) {
           const tokens = rawAnswer.toUpperCase().replace(/[^ĐDSFT]/g, '').split('');
-          const tfAnswers = [0, 1, 2, 3].map((i) => tokens[i] === 'Đ' || tokens[i] === 'D' || tokens[i] === 'T');
-          results.push({ id: generateId(), type: 'tf', subject, chapter: resolvedChapter, lesson, question: questionText, options, correct: 0, tfAnswers, shortAnswer: '', explanation, image, createdAt: baseTime + blockIdx * 10 });
+          const tfAnswers = tfOpts.map((_, i) => tokens[i] === 'Đ' || tokens[i] === 'D' || tokens[i] === 'T');
+          results.push({ id: generateId(), type: 'tf', ...commonFields, options: tfOpts, correct: 0, tfAnswers, shortAnswer: '' });
         } else if (qType === 'short' && rawAnswer) {
-          results.push({ id: generateId(), type: 'short', subject, chapter: resolvedChapter, lesson, question: questionText, options: [], correct: 0, tfAnswers: [true, true, true, true], shortAnswer: rawAnswer, explanation, image, createdAt: baseTime + blockIdx * 10 });
+          results.push({ id: generateId(), type: 'short', ...commonFields, options: [], correct: 0, tfAnswers: [true, true, true, true], shortAnswer: rawAnswer });
         } else if (qType === 'essay') {
-          results.push({ id: generateId(), type: 'essay', subject, chapter: resolvedChapter, lesson, question: questionText, options: [], correct: 0, tfAnswers: [true, true, true, true], shortAnswer: '', explanation, image, createdAt: baseTime + blockIdx * 10 });
+          results.push({ id: generateId(), type: 'essay', ...commonFields, options: [], correct: 0, tfAnswers: [true, true, true, true], shortAnswer: '' });
         }
       });
 
@@ -5435,21 +5828,29 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
     // 11. XUẤT FILE HTML ĐÃ CẬP NHẬT CODE, TỰ GHI FILE, SAO CHÉP CODE & JSON
     // =========================================================================
     function buildUpdatedQuestionsJson() {
-      const cleanList = state.questions.map((q) => ({
-        id: q.id,
-        type: normalizeQuestionType(q.type),
-        subject: normalizeSubjectName(q.subject),
-        chapter: getLessonChapter(q.subject, q.lesson),
-        lesson: normalizeLessonName(q.lesson),
-        question: q.question,
-        options: Array.isArray(q.options) ? q.options : [],
-        correct: q.correct || 0,
-        tfAnswers: normalizeTfAnswers(q.tfAnswers),
-        shortAnswer: String(q.shortAnswer || ''),
-        explanation: q.explanation || '',
-        image: q.image || '',
-        createdAt: q.createdAt || Date.now()
-      }));
+      const cleanList = state.questions.map((q) => {
+        const qType = normalizeQuestionType(q.type);
+        const opts = Array.isArray(q.options) ? q.options : [];
+        return {
+          id: q.id,
+          type: qType,
+          subject: normalizeSubjectName(q.subject),
+          chapter: getLessonChapter(q.subject, q.lesson),
+          lesson: normalizeLessonName(q.lesson),
+          passage: String(q.passage || ''),
+          audio: String(q.audio || ''),
+          transcript: String(q.transcript || ''),
+          wordTarget: Number(q.wordTarget) > 0 ? Number(q.wordTarget) : 0,
+          question: q.question,
+          options: opts,
+          correct: q.correct || 0,
+          tfAnswers: normalizeTfAnswers(q.tfAnswers, qType === 'tf' ? opts.length : 4),
+          shortAnswer: String(q.shortAnswer || ''),
+          explanation: q.explanation || '',
+          image: q.image || '',
+          createdAt: q.createdAt || Date.now()
+        };
+      });
       const rawJson = cleanList.length > 500 ? JSON.stringify(cleanList) : JSON.stringify(cleanList, null, 2);
       return rawJson.replace(new RegExp('<' + '/script>', 'gi'), '<\\/' + 'script>');
     }
@@ -5638,23 +6039,31 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
             .filter((item) => {
               if (!item || !item.question) return false;
               const qType = normalizeQuestionType(item.type);
-              if (qType === 'mcq' || qType === 'tf') {
+              if (qType === 'mcq') {
                 return Array.isArray(item.options) && item.options.length === 4;
+              }
+              if (qType === 'tf') {
+                return Array.isArray(item.options) && item.options.length >= 1 && item.options.length <= 10;
               }
               return true;
             })
             .map((item, idx) => {
               const qType = normalizeQuestionType(item.type);
+              const opts = Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()) : [];
               return {
                 id: replaceAllMode && item.id ? String(item.id) : generateId(),
                 type: qType,
                 subject: normalizeSubjectName(item.subject || defaultSubjectForImport),
                 chapter: String(item.chapter || (state.selectedBankChapter !== 'ALL' && state.selectedBankChapter !== DEFAULT_CHAPTER ? state.selectedBankChapter : '')).trim(),
                 lesson: normalizeLessonName(item.lesson || defaultLessonForImport),
+                passage: String(item.passage || ''),
+                audio: String(item.audio || '').trim(),
+                transcript: String(item.transcript || ''),
+                wordTarget: Number(item.wordTarget) > 0 ? Number(item.wordTarget) : 0,
                 question: String(item.question).trim(),
-                options: Array.isArray(item.options) ? item.options.map((o) => String(o || '').trim()) : [],
+                options: opts,
                 correct: Number.isInteger(item.correct) && item.correct >= 0 && item.correct <= 3 ? item.correct : 0,
-                tfAnswers: normalizeTfAnswers(item.tfAnswers),
+                tfAnswers: normalizeTfAnswers(item.tfAnswers, qType === 'tf' ? opts.length : 4),
                 shortAnswer: String(item.shortAnswer || '').trim(),
                 explanation: String(item.explanation || '').trim(),
                 image: String(item.image || '').trim(),
@@ -5728,6 +6137,7 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
     // 12. CHUYỂN TAB & GẮN CÁC SỰ KIỆN GIAO DIỆN
     // =========================================================================
     function switchMainTab(tabName) {
+      stopSpeechSynthesisSafe();
       state.activeTab = tabName;
       const quizPanel = document.getElementById('panel-quiz');
       const bankPanel = document.getElementById('panel-bank');
@@ -6258,13 +6668,55 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         });
       });
 
-      document.querySelectorAll('.tf-pick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.tfIdx);
-          state.selectedTfInForm[idx] = !state.selectedTfInForm[idx];
-          updateTfPickerUI();
+      const tfRowsWrap = document.getElementById('form-tf-rows-container');
+      if (tfRowsWrap) {
+        tfRowsWrap.addEventListener('input', (ev) => {
+          const inp = ev.target.closest('[data-tf-text-idx]');
+          if (inp) {
+            const idx = Number(inp.dataset.tfTextIdx);
+            if (state.formTfItems[idx]) state.formTfItems[idx].text = inp.value;
+          }
         });
-      });
+        tfRowsWrap.addEventListener('click', (ev) => {
+          const toggleBtn = ev.target.closest('[data-tf-toggle-idx]');
+          if (toggleBtn) {
+            const idx = Number(toggleBtn.dataset.tfToggleIdx);
+            if (state.formTfItems[idx]) {
+              state.formTfItems[idx].isTrue = !state.formTfItems[idx].isTrue;
+              renderFormTfRows();
+            }
+            return;
+          }
+          const removeBtn = ev.target.closest('[data-tf-remove-idx]');
+          if (removeBtn && state.formTfItems.length > 1) {
+            const idx = Number(removeBtn.dataset.tfRemoveIdx);
+            state.formTfItems.splice(idx, 1);
+            renderFormTfRows();
+          }
+        });
+      }
+
+      const btnTfAddRow = document.getElementById('btn-tf-add-row');
+      if (btnTfAddRow) {
+        btnTfAddRow.addEventListener('click', () => {
+          if (state.formTfItems.length >= 10) {
+            showToast('Tối đa 10 ý Đúng / Sai cho mỗi câu hỏi!', 'warning');
+            return;
+          }
+          state.formTfItems.push({ text: '', isTrue: true });
+          renderFormTfRows();
+        });
+      }
+
+      const btnTfPreset5 = document.getElementById('btn-tf-preset-5');
+      if (btnTfPreset5) {
+        btnTfPreset5.addEventListener('click', () => {
+          while (state.formTfItems.length < 5) state.formTfItems.push({ text: '', isTrue: true });
+          if (state.formTfItems.length > 5) state.formTfItems = state.formTfItems.slice(0, 5);
+          renderFormTfRows();
+          showToast('Đã chuyển sang khung 5 ý (chuẩn bài Listening Tiếng Anh)!', 'info');
+        });
+      }
 
       document.querySelectorAll('.correct-pick-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -6273,7 +6725,7 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
         });
       });
 
-      // Lưu câu hỏi đơn lẻ (hỗ trợ cả 4 dạng)
+      // Lưu câu hỏi đơn lẻ (hỗ trợ cả 4 dạng & Tiếng Anh)
       document.getElementById('single-question-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const editingId = document.getElementById('editing-question-id').value.trim();
@@ -6289,6 +6741,11 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           }
         }
         const questionText = document.getElementById('input-question-text').value.trim();
+        const passage = (document.getElementById('input-question-passage') ? document.getElementById('input-question-passage').value : '').trim();
+        const audio = (document.getElementById('input-question-audio') ? document.getElementById('input-question-audio').value : '').trim();
+        const transcript = (document.getElementById('input-question-transcript') ? document.getElementById('input-question-transcript').value : '').trim();
+        const wordTargetVal = document.getElementById('input-word-target') ? Number(document.getElementById('input-word-target').value) : 0;
+        const wordTarget = (qType === 'essay' && wordTargetVal > 0) ? Math.round(wordTargetVal) : 0;
         const optA = document.getElementById('input-opt-A').value.trim();
         const optB = document.getElementById('input-opt-B').value.trim();
         const optC = document.getElementById('input-opt-C').value.trim();
@@ -6301,12 +6758,23 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           showToast('Vui lòng nhập nội dung câu hỏi!', 'warning');
           return;
         }
-        if ((qType === 'mcq' || qType === 'tf') && (!optA || !optB || !optC || !optD)) {
-          showToast('Vui lòng nhập đầy đủ cả 4 phương án / 4 ý!', 'warning');
+        if (qType === 'mcq' && (!optA || !optB || !optC || !optD)) {
+          showToast('Vui lòng nhập đầy đủ cả 4 phương án A, B, C, D!', 'warning');
           return;
         }
+        let tfOptionsClean = [];
+        let tfAnswersClean = [true, true, true, true];
+        if (qType === 'tf') {
+          const validRows = (state.formTfItems || []).filter((item) => String(item.text || '').trim().length > 0);
+          if (validRows.length === 0) {
+            showToast('Vui lòng nhập ít nhất 1 nhận định Đúng / Sai!', 'warning');
+            return;
+          }
+          tfOptionsClean = validRows.map((item) => String(item.text).trim());
+          tfAnswersClean = validRows.map((item) => Boolean(item.isTrue));
+        }
         if (qType === 'short' && !shortAnswer) {
-          showToast('Vui lòng nhập đáp số chính xác cho câu trả lời ngắn!', 'warning');
+          showToast('Vui lòng nhập đáp án chính xác cho câu trả lời ngắn / viết lại câu!', 'warning');
           return;
         }
 
@@ -6317,10 +6785,14 @@ activeContent.querySelectorAll('img[data-zoom-src]').forEach((imgEl) => {
           subject,
           chapter,
           lesson,
+          passage,
+          audio,
+          transcript,
+          wordTarget,
           question: questionText,
-          options: (qType === 'mcq' || qType === 'tf') ? [optA, optB, optC, optD] : [],
+          options: qType === 'mcq' ? [optA, optB, optC, optD] : (qType === 'tf' ? tfOptionsClean : []),
           correct: qType === 'mcq' ? state.selectedCorrectInForm : 0,
-          tfAnswers: qType === 'tf' ? [...state.selectedTfInForm] : [true, true, true, true],
+          tfAnswers: tfAnswersClean,
           shortAnswer: qType === 'short' ? shortAnswer : '',
           explanation,
           image,
